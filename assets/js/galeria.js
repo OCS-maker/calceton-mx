@@ -1,0 +1,413 @@
+(() => {
+  'use strict';
+
+  /* ==========================================================================
+     📱 NÚMERO DE WHATSAPP
+     Escribe el número con código de país, SIN "+", espacios ni guiones.
+     Ejemplo México: 52 + 10 dígitos  →  '5215512345678' o '525512345678'
+     Todos los botones "Ordenar por WhatsApp" usan este número.
+     ========================================================================== */
+  const WHATSAPP_NUMBER = '525585696675';
+
+  /* Tiempo (ms) entre fotos cuando el carrusel avanza solo al pasar el cursor */
+  const AUTOPLAY_MS = 1800;
+
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const $ = (s, el = document) => el.querySelector(s);
+  const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+
+  const waLink = (message) =>
+    `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+
+  const openWhatsApp = (message) => window.open(waLink(message), '_blank', 'noopener');
+
+  /* ---------- Preloader ---------- */
+  let loadedOnce = false;
+  const finishLoading = () => {
+    if (loadedOnce) return;
+    loadedOnce = true;
+    document.body.classList.add('loaded');
+    startCounters();
+  };
+  window.addEventListener('load', () => setTimeout(finishLoading, 500));
+  setTimeout(finishLoading, 2500); // por si alguna imagen tarda demasiado
+
+  /* ---------- Links genéricos de WhatsApp (data-wa-message) ---------- */
+  $$('[data-wa-message]').forEach((a) => { a.href = waLink(a.dataset.waMessage); });
+
+  /* ---------- Tema claro / oscuro ---------- */
+  const root = document.documentElement;
+  const themeToggle = $('#themeToggle');
+  const syncThemeBtn = () => themeToggle.setAttribute('aria-pressed', String(root.dataset.theme === 'light'));
+  themeToggle.addEventListener('click', () => {
+    const next = root.dataset.theme === 'light' ? 'dark' : 'light';
+    root.dataset.theme = next;
+    try { localStorage.setItem('calceton-theme', next); } catch (e) { /* sin almacenamiento */ }
+    syncThemeBtn();
+  });
+  syncThemeBtn();
+
+  /* ---------- Header + barra de progreso ---------- */
+  const header = $('#siteHeader');
+  const progress = $('#scrollProgress');
+  const onScroll = () => {
+    const y = window.scrollY;
+    header.classList.toggle('scrolled', y > 12);
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    progress.style.transform = `scaleX(${max > 0 ? y / max : 0})`;
+  };
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  /* Resalta el link del menú de la sección visible */
+  const navLinks = $$('.main-nav a[href^="#"]');
+  if ('IntersectionObserver' in window) {
+    const navIO = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (!en.isIntersecting) return;
+        navLinks.forEach((l) => l.classList.toggle('is-current', l.getAttribute('href') === `#${en.target.id}`));
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    navLinks.forEach((l) => { const s = $(l.getAttribute('href')); if (s) navIO.observe(s); });
+  }
+
+  /* ---------- Menú móvil ---------- */
+  const hamburger = $('#hamburgerBtn');
+  const mobileMenu = $('#mobileMenu');
+  hamburger.addEventListener('click', () => {
+    const open = mobileMenu.classList.toggle('open');
+    hamburger.setAttribute('aria-expanded', String(open));
+  });
+  $$('a', mobileMenu).forEach((a) => a.addEventListener('click', () => {
+    mobileMenu.classList.remove('open');
+    hamburger.setAttribute('aria-expanded', 'false');
+  }));
+
+  /* ---------- Contadores del hero ---------- */
+  function startCounters() {
+    $$('[data-count]').forEach((el) => {
+      const target = Number(el.dataset.count);
+      const pre = el.dataset.prefix || '';
+      const suf = el.dataset.suffix || '';
+      if (reduceMotion) { el.textContent = pre + target + suf; return; }
+      const t0 = performance.now();
+      const dur = 1600;
+      const tick = (now) => {
+        const p = Math.min((now - t0) / dur, 1);
+        const eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = pre + Math.round(target * eased) + suf;
+        if (p < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    });
+  }
+
+  /* ---------- Hero: luz que sigue al cursor + parallax del logo ---------- */
+  const hero = $('.hero');
+  const spot = $('#heroSpot');
+  const heroVisual = $('#heroVisual');
+  if (canHover && !reduceMotion) {
+    hero.addEventListener('mousemove', (e) => {
+      const r = hero.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width;
+      const y = (e.clientY - r.top) / r.height;
+      spot.style.left = `${x * 100}%`;
+      spot.style.top = `${y * 100}%`;
+      heroVisual.style.translate = `${(x - .5) * -24}px ${(y - .5) * -24}px`;
+    });
+  }
+
+  /* ---------- Reveal al hacer scroll (con escalonado) ---------- */
+  const reveals = $$('.reveal');
+  reveals.forEach((el) => {
+    const siblings = [...el.parentElement.children].filter((c) => c.classList.contains('reveal'));
+    const i = siblings.indexOf(el);
+    if (siblings.length > 1) el.style.setProperty('--rd', `${(i % 4) * 0.1}s`);
+  });
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (en.isIntersecting) { en.target.classList.add('in-view'); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    reveals.forEach((el) => io.observe(el));
+  } else {
+    reveals.forEach((el) => el.classList.add('in-view'));
+  }
+
+  /* ---------- Datos de cada producto (se leen del HTML) ---------- */
+  const getProduct = (card) => ({
+    name: $('.product-name', card).textContent.trim(),
+    price: $('.product-price', card).textContent.replace(/\s+/g, ' ').trim(),
+    priceHTML: $('.product-price', card).innerHTML,
+    ask: card.dataset.ask || 'Mi talla es:',
+    soldOut: $('.stock', card) !== null && (parseInt($('.stock', card).dataset.stock, 10) || 0) === 0,
+    images: $$('.slide', card).map((img) => ({ src: img.getAttribute('src'), alt: img.alt })),
+  });
+
+  const orderMessage = (p) =>
+    `Hola Calcetón 🏀, me interesa ordenar:\n\n*${p.name}*\nPrecio: ${p.price}\n\n${p.ask} `;
+
+  /* ---------- Unidades disponibles (data-stock) ---------- */
+  const STOCK_MAX = 10; // valor que representa la barra llena
+  $$('.stock[data-stock]').forEach((el) => {
+    const n = Math.max(0, parseInt(el.dataset.stock, 10) || 0);
+    const card = el.closest('.product-card');
+    const label = n === 0 ? 'Agotado'
+      : n === 1 ? '¡Última unidad!'
+      : `${n} unidades disponibles`;
+    el.classList.toggle('is-low', n > 0 && n <= 5);
+    el.classList.toggle('is-out', n === 0);
+    el.innerHTML =
+      `<span class="stock-label"><i class="stock-dot"></i>${label}</span>` +
+      `<span class="stock-bar"><span style="--fill:${Math.min(n / STOCK_MAX, 1)}"></span></span>`;
+    if (n === 0 && card) {
+      const btn = $('.btn-order', card);
+      btn.disabled = true;
+      btn.lastChild.textContent = ' Agotado';
+    }
+  });
+
+  /* ---------- Carrusel de fotos en cada tarjeta ---------- */
+  const arrow = (dir) => `<svg viewBox="0 0 24 24" fill="none"><path d="${dir === 'prev' ? 'M15 5l-7 7 7 7' : 'M9 5l7 7-7 7'}" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+
+  const cards = $$('.product-card');
+  cards.forEach((card) => {
+    const media = $('.product-media', card);
+    const slides = $$('.slide', card);
+    const product = getProduct(card);
+    let index = 0;
+    let timer = null;
+
+    if (slides.length < 3 && !('fotoUnica' in card.dataset)) {
+      console.warn(`[Calcetón] "${product.name}" tiene ${slides.length} foto(s). Se recomienda mínimo 3.`);
+    }
+
+    // Controles
+    const counter = document.createElement('span');
+    counter.className = 'slide-counter';
+    const dots = document.createElement('div');
+    dots.className = 'slide-dots';
+    const bar = document.createElement('span');
+    bar.className = 'slide-progress';
+    bar.style.setProperty('--autoplay', `${AUTOPLAY_MS}ms`);
+
+    slides.forEach((_, i) => {
+      const d = document.createElement('button');
+      d.type = 'button';
+      d.className = 'slide-dot';
+      d.setAttribute('aria-label', `Ver foto ${i + 1}`);
+      d.addEventListener('click', (e) => { e.stopPropagation(); go(i); });
+      dots.appendChild(d);
+    });
+
+    if (slides.length > 1) {
+      ['prev', 'next'].forEach((dir) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = `slide-nav slide-${dir}`;
+        b.setAttribute('aria-label', dir === 'prev' ? 'Foto anterior' : 'Foto siguiente');
+        b.innerHTML = arrow(dir);
+        b.addEventListener('click', (e) => { e.stopPropagation(); go(index + (dir === 'prev' ? -1 : 1)); });
+        media.appendChild(b);
+      });
+      media.append(counter, dots, bar);
+    }
+
+    function go(i) {
+      index = (i + slides.length) % slides.length;
+      slides.forEach((s, k) => s.classList.toggle('is-active', k === index));
+      $$('.slide-dot', dots).forEach((d, k) => d.classList.toggle('is-active', k === index));
+      counter.textContent = `${index + 1} / ${slides.length}`;
+      if (timer) restartBar();
+    }
+    function restartBar() {
+      bar.classList.remove('run');
+      void bar.offsetWidth;
+      bar.classList.add('run');
+    }
+    const play = () => {
+      if (slides.length < 2 || reduceMotion || timer) return;
+      restartBar();
+      timer = setInterval(() => go(index + 1), AUTOPLAY_MS);
+    };
+    const stop = () => { clearInterval(timer); timer = null; bar.classList.remove('run'); };
+
+    go(0);
+    if (canHover) {
+      card.addEventListener('mouseenter', play);
+      card.addEventListener('mouseleave', () => { stop(); go(0); });
+    }
+
+    // Deslizar con el dedo
+    let startX = null;
+    media.addEventListener('touchstart', (e) => { startX = e.touches[0].clientX; }, { passive: true });
+    media.addEventListener('touchend', (e) => {
+      if (startX === null) return;
+      const dx = e.changedTouches[0].clientX - startX;
+      if (Math.abs(dx) > 40) { media.dataset.swiped = '1'; go(index + (dx < 0 ? 1 : -1)); }
+      startX = null;
+    });
+
+    // Abrir visor en grande
+    media.addEventListener('click', () => {
+      if (media.dataset.swiped) { delete media.dataset.swiped; return; }
+      openLightbox(product, index);
+    });
+
+    // Botón ordenar
+    $('.btn-order', card).addEventListener('click', () => openWhatsApp(orderMessage(product)));
+
+    // Efecto 3D (tilt) siguiendo el cursor
+    if (canHover && !reduceMotion) {
+      card.addEventListener('mousemove', (e) => {
+        const r = card.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width;
+        const y = (e.clientY - r.top) / r.height;
+        card.classList.add('is-tilting');
+        card.style.setProperty('--ry', `${(x - .5) * 10}deg`);
+        card.style.setProperty('--rx', `${(.5 - y) * 10}deg`);
+        card.style.setProperty('--mx', `${x * 100}%`);
+        card.style.setProperty('--my', `${y * 100}%`);
+      });
+      card.addEventListener('mouseleave', () => {
+        card.classList.remove('is-tilting');
+        card.style.setProperty('--rx', '0deg');
+        card.style.setProperty('--ry', '0deg');
+      });
+    }
+  });
+
+  /* ---------- Secciones de la galería + filtros ---------- */
+  const groups = $$('.gallery-group');
+  groups.forEach((g) => {
+    const n = $$('.product-card', g).length;
+    $('.group-count', g).textContent = n ? `${n} ${n === 1 ? 'producto' : 'productos'}` : 'Próximamente';
+  });
+
+  const pills = $$('.filter-pill');
+  const applyFilter = (filter) => {
+    pills.forEach((p) => {
+      const on = p.dataset.filter === filter;
+      p.classList.toggle('active', on);
+      p.setAttribute('aria-pressed', String(on));
+    });
+    groups.forEach((g) => {
+      const match = filter === 'todos' || g.dataset.group === filter;
+      g.classList.toggle('is-hidden', !match);
+      if (!match) return;
+      $$('.reveal', g).forEach((el) => {
+        el.classList.add('in-view');
+        el.classList.remove('pop');
+        void el.offsetWidth;
+        if (!reduceMotion) el.classList.add('pop');
+      });
+    });
+  };
+  pills.forEach((p) => p.addEventListener('click', () => applyFilter(p.dataset.filter)));
+  $$('[data-filter-link]').forEach((l) => l.addEventListener('click', () => applyFilter(l.dataset.filterLink)));
+
+  /* ---------- Visor de fotos (lightbox) ---------- */
+  const lb = $('#lightbox');
+  const lbImg = $('#lbImg');
+  const lbName = $('#lbName');
+  const lbPrice = $('#lbPrice');
+  const lbThumbs = $('#lbThumbs');
+  const lbCounter = $('#lbCounter');
+  let lbProduct = null;
+  let lbIndex = 0;
+  let lastFocus = null;
+
+  const showLb = (i) => {
+    const imgs = lbProduct.images;
+    lbIndex = (i + imgs.length) % imgs.length;
+    lbImg.src = imgs[lbIndex].src;
+    lbImg.alt = imgs[lbIndex].alt;
+    lbImg.style.animation = 'none';
+    void lbImg.offsetWidth;
+    lbImg.style.animation = '';
+    lbCounter.textContent = `${lbIndex + 1} / ${imgs.length}`;
+    $$('button', lbThumbs).forEach((b, k) => b.classList.toggle('is-active', k === lbIndex));
+  };
+
+  function openLightbox(product, start) {
+    lbProduct = product;
+    lastFocus = document.activeElement;
+    lbName.textContent = product.name;
+    lbPrice.innerHTML = product.priceHTML;
+    $('#lbOrder').disabled = product.soldOut;
+    lbThumbs.innerHTML = '';
+    product.images.forEach((img, i) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('aria-label', `Ver foto ${i + 1}`);
+      const t = document.createElement('img');
+      t.src = img.src;
+      t.alt = '';
+      b.appendChild(t);
+      b.addEventListener('click', () => showLb(i));
+      lbThumbs.appendChild(b);
+    });
+    lb.classList.toggle('is-single', product.images.length < 2);
+    showLb(start);
+    lb.hidden = false;
+    document.body.style.overflow = 'hidden';
+    requestAnimationFrame(() => lb.classList.add('open'));
+    $('#lbClose').focus();
+  }
+  const closeLightbox = () => {
+    lb.classList.remove('open');
+    document.body.style.overflow = '';
+    setTimeout(() => { lb.hidden = true; }, 300);
+    if (lastFocus) lastFocus.focus();
+  };
+
+  $('#lbClose').addEventListener('click', closeLightbox);
+  $('#lbPrev').addEventListener('click', () => showLb(lbIndex - 1));
+  $('#lbNext').addEventListener('click', () => showLb(lbIndex + 1));
+  $('#lbOrder').addEventListener('click', () => openWhatsApp(orderMessage(lbProduct)));
+  lb.addEventListener('click', (e) => { if (e.target === lb) closeLightbox(); });
+  document.addEventListener('keydown', (e) => {
+    if (lb.hidden) return;
+    if (e.key === 'Escape') closeLightbox();
+    if (e.key === 'ArrowLeft') showLb(lbIndex - 1);
+    if (e.key === 'ArrowRight') showLb(lbIndex + 1);
+  });
+  let lbStartX = null;
+  lb.addEventListener('touchstart', (e) => { lbStartX = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener('touchend', (e) => {
+    if (lbStartX === null) return;
+    const dx = e.changedTouches[0].clientX - lbStartX;
+    if (Math.abs(dx) > 50) showLb(lbIndex + (dx < 0 ? 1 : -1));
+    lbStartX = null;
+  });
+
+  /* ---------- Formulario de colaboración → WhatsApp ---------- */
+  $$('.field select').forEach((s) => {
+    const sync = () => s.classList.toggle('filled', !!s.value);
+    s.addEventListener('change', sync);
+    sync();
+  });
+  const form = $('#collabForm');
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    let ok = true;
+    $$('input, select', form).forEach((f) => {
+      const bad = !f.checkValidity();
+      f.closest('.field').classList.toggle('invalid', bad);
+      if (bad && ok) { f.focus(); ok = false; }
+    });
+    if (!ok) return;
+    const d = Object.fromEntries(new FormData(form));
+    openWhatsApp(
+      `Hola Calcetón 🏀, quiero solicitar una colaboración:\n\n` +
+      `• Organizador/Marca: ${d.orgName}\n• Tipo de evento: ${d.eventType}\n` +
+      `• Ubicación: ${d.eventLocation}\n• Fecha estimada: ${d.eventDate}`
+    );
+  });
+  $$('input, select', form).forEach((f) => f.addEventListener('input', () => f.closest('.field').classList.remove('invalid')));
+
+  /* ---------- Año del footer ---------- */
+  $('#year').textContent = new Date().getFullYear();
+})();

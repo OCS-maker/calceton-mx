@@ -1,0 +1,7 @@
+# Archivos que se quedan solo en la computadora (la página no los usa)
+LOGOS/
+.vscode/
+index-original.html
+assets/js/script.js
+desktop.ini
+Thumbs.db
