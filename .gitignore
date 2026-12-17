@@ -5,3 +5,7 @@ index-original.html
 assets/js/script.js
 desktop.ini
 Thumbs.db
+
+# Descargas originales (las fotos usadas están en PRODUCTOS/tenis/)
+*.zip
+PRODUCTOS/TENNIS-*/
