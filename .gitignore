@@ -9,3 +9,5 @@ Thumbs.db
 # Descargas originales (las fotos usadas están en PRODUCTOS/tenis/)
 *.zip
 PRODUCTOS/TENNIS-*/
+PRODUCTOS/_originales/
+PRODUCTOS/MOCHILAS-*/
