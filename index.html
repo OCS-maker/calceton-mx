@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/galeria.css?v=3">
+<link rel="stylesheet" href="assets/css/galeria.css?v=4">
 <script>
 (function () {
   var t = 'dark';
@@ -107,7 +107,8 @@
       </div>
     </div>
 
-    <!-- CANASTA ANIMADA: el código está en assets/js/canasta.js. El logo del tablero es assets/img/logo-calceton.png -->
+    <!-- PORTADA ANIMADA: en cada visita sale una de 5 interfaces al azar. El código está en assets/js/escenas.js (y la canasta en assets/js/canasta.js).
+         Para ver una en particular: index.html?escena=canasta, balon, pizarra, marcador o lluvia -->
     <div class="hero-visual" id="heroVisual">
       <canvas id="canasta" role="img" aria-label="Canasta con el logo de Calcetón: un balón bota, tira y encesta"></canvas>
       <div class="shot-hud">
@@ -1234,7 +1235,8 @@
   </div>
 </div>
 
-<script src="assets/js/canasta.js?v=3"></script>
-<script src="assets/js/galeria.js?v=3"></script>
+<script src="assets/js/canasta.js?v=4"></script>
+<script src="assets/js/escenas.js?v=4"></script>
+<script src="assets/js/galeria.js?v=4"></script>
 </body>
 </html>

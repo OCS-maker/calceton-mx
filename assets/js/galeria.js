@@ -108,19 +108,21 @@
     });
   }
 
-  /* ---------- Hero: canasta con física (assets/js/canasta.js) ---------- */
+  /* ---------- Hero: una de las 5 interfaces al azar (assets/js/escenas.js) ---------- */
   const shotCount = $('#shotCount');
-  let made = 0;
-  const hoop = window.montarCanasta($('#canasta'), {
-    logo: 'assets/img/logo-calceton.png',
-    alAnotar: () => {
-      made += 1;
-      shotCount.textContent = made;
-      $('#shotLabel').textContent = made === 1 ? 'canasta' : 'canastas';
+  const shotLabel = $('#shotLabel');
+  let total = 0;
+  const escena = window.montarEscena($('#canasta'), {
+    alSumar: (n) => {
+      total += n;
+      shotCount.textContent = total;
+      shotLabel.textContent = total === 1 ? escena.uno : escena.varios;
       shotCount.animate([{ transform: 'translateY(60%)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 320, easing: 'cubic-bezier(.23,1,.32,1)' });
     },
   });
-  $('#shotBtn').addEventListener('click', hoop.tirar);
+  shotLabel.textContent = escena.varios;
+  $('#shotBtn').textContent = escena.boton;
+  $('#shotBtn').addEventListener('click', escena.accion);
 
   /* ---------- Cómo ordenar: el balón recorre la jugada ---------- */
   const play = $('#play');
