@@ -64,6 +64,7 @@
   /* ---------- Typewriter tagline ---------- */
   const typewriterEl = document.getElementById('typewriter');
   const phrases = [
+    'Creamos videos de basketball.',
     'Contenido nuevo cada semana.',
     'Etiquétanos en tu próxima jugada.',
     'Lanzamientos antes que nadie.',
@@ -204,6 +205,35 @@
       heroGlow.style.left = `${x}%`;
       heroGlow.style.top = `${y}%`;
     });
+  }
+
+  /* ---------- Creación de videos: canasta vista desde la cámara ---------- */
+  const escena = document.getElementById('escena');
+  if (escena && window.montarCanasta) {
+    const finder = document.getElementById('viewfinder');
+    const speed = document.getElementById('vfSpeed');
+    const time = document.getElementById('vfTime');
+    window.montarCanasta(escena, {
+      logo: 'assets/img/logo-calceton.png',
+      camaraLenta: true,
+      zoom: 0.84,
+      alCambiarRitmo: (lento) => {
+        finder.classList.toggle('is-slow', lento);
+        speed.textContent = lento ? '0.25x cámara lenta' : '1x';
+      },
+    });
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      // Código de tiempo mm:ss:cuadros (24 por segundo), solo mientras se ve
+      let frames = 0, id = null;
+      const two = (n) => String(n).padStart(2, '0');
+      new IntersectionObserver(([en]) => {
+        clearInterval(id);
+        if (en.isIntersecting) id = setInterval(() => {
+          frames += 1;
+          time.textContent = `${two(Math.floor(frames / 1440))}:${two(Math.floor(frames / 24) % 60)}:${two(frames % 24)}`;
+        }, 1000 / 24);
+      }).observe(finder);
+    }
   }
 
   /* ---------- Diseño web OCS: luz que sigue al cursor ---------- */

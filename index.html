@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/galeria.css">
+<link rel="stylesheet" href="assets/css/galeria.css?v=3">
 <script>
 (function () {
   var t = 'dark';
@@ -38,6 +38,7 @@
 </div>
 
 <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+<svg class="progress-ball" id="progressBall" aria-hidden="true"><use href="#i-ball"/></svg>
 <a class="skip-link" href="#main">Saltar al contenido</a>
 
 <!-- ============ HEADER ============ -->
@@ -85,18 +86,9 @@
 
 <!-- ============ HERO ============ -->
 <section class="hero" id="top">
-  <div class="hero-spot" id="heroSpot" aria-hidden="true"></div>
-  <svg class="court-lines" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-    <circle pathLength="1" cx="600" cy="400" r="220" fill="none" stroke="currentColor" stroke-width="2"/>
-    <circle pathLength="1" cx="600" cy="400" r="70" fill="none" stroke="currentColor" stroke-width="2"/>
-    <line pathLength="1" x1="600" y1="0" x2="600" y2="800" stroke="currentColor" stroke-width="2"/>
-    <path pathLength="1" d="M0 120 h260 a180 180 0 0 1 0 360 h-260" fill="none" stroke="currentColor" stroke-width="2"/>
-    <path pathLength="1" d="M1200 320 h-260 a180 180 0 0 0 0 360 h260" fill="none" stroke="currentColor" stroke-width="2"/>
-  </svg>
-
   <div class="container hero-grid">
     <div class="hero-copy">
-      <p class="eyebrow hero-fade" style="--d:.1s"><span class="dot"></span> TEMPORADA 2026 · STREETBALL COLLECTION</p>
+      <p class="hero-kicker hero-fade" style="--d:.1s">Temporada 2026, Streetball Collection</p>
       <h1 class="hero-title">
         <span class="line"><span style="--d:.15s">DOMINA</span></span>
         <span class="line"><span style="--d:.3s">LA <em class="outline-text">DUELA</em></span></span>
@@ -115,16 +107,12 @@
       </div>
     </div>
 
-    <div class="hero-visual" id="heroVisual" aria-hidden="true">
-      <svg class="hero-ring" viewBox="0 0 400 400">
-        <defs><path id="ringPath" d="M200,200 m-172,0 a172,172 0 1,1 344,0 a172,172 0 1,1 -344,0"/></defs>
-        <text><textPath href="#ringPath" textLength="1075" lengthAdjust="spacing">CALCETÓN • DOMINA LA DUELA • STREETBALL 2026 • CALCETÓN • DOMINA LA DUELA • STREETBALL 2026 •</textPath></text>
-      </svg>
-      <!-- LOGO CALCETÓN grande del hero -->
-      <div class="logo-diamond hero-logo"><img src="assets/img/logo-calceton.png" alt=""></div>
-      <div class="hero-ball">
-        <svg><use href="#i-ball"/></svg>
-        <span class="hero-ball-shadow"></span>
+    <!-- CANASTA ANIMADA: el código está en assets/js/canasta.js. El logo del tablero es assets/img/logo-calceton.png -->
+    <div class="hero-visual" id="heroVisual">
+      <canvas id="canasta" role="img" aria-label="Canasta con el logo de Calcetón: un balón bota, tira y encesta"></canvas>
+      <div class="shot-hud">
+        <span class="shot-score"><strong id="shotCount">0</strong><span id="shotLabel">canastas</span></span>
+        <button type="button" class="shot-btn" id="shotBtn">Tirar</button>
       </div>
     </div>
   </div>
@@ -135,24 +123,19 @@
 </section>
 
 <!-- ============ CINTAS (TICKER) ============ -->
-<div class="tickers" aria-hidden="true">
-  <div class="ticker ticker-a"><div class="ticker-track">
-    <span>EDICIONES ESPECIALES</span><i>●</i><span>ORDENA POR WHATSAPP</span><i>●</i><span>STREETBALL 2026</span><i>●</i><span>DOMINA LA DUELA</span><i>●</i>
-    <span>EDICIONES ESPECIALES</span><i>●</i><span>ORDENA POR WHATSAPP</span><i>●</i><span>STREETBALL 2026</span><i>●</i><span>DOMINA LA DUELA</span><i>●</i>
-  </div></div>
-  <div class="ticker ticker-b"><div class="ticker-track">
-    <span>CALCETÓN</span><i>★</i><span>BASKETBALL</span><i>★</i><span>CANCHA &amp; CALLE</span><i>★</i><span>CALCETÓN</span><i>★</i><span>BASKETBALL</span><i>★</i><span>CANCHA &amp; CALLE</span><i>★</i>
-    <span>CALCETÓN</span><i>★</i><span>BASKETBALL</span><i>★</i><span>CANCHA &amp; CALLE</span><i>★</i><span>CALCETÓN</span><i>★</i><span>BASKETBALL</span><i>★</i><span>CANCHA &amp; CALLE</span><i>★</i>
-  </div></div>
-</div>
+<div class="ticker" aria-hidden="true"><div class="ticker-track">
+  <span>Domina la duela</span><svg><use href="#i-ball"/></svg><span>Ordena por WhatsApp</span><svg><use href="#i-ball"/></svg><span>Cancha y calle</span><svg><use href="#i-ball"/></svg><span>Streetball 2026</span><svg><use href="#i-ball"/></svg>
+  <span>Domina la duela</span><svg><use href="#i-ball"/></svg><span>Ordena por WhatsApp</span><svg><use href="#i-ball"/></svg><span>Cancha y calle</span><svg><use href="#i-ball"/></svg><span>Streetball 2026</span><svg><use href="#i-ball"/></svg>
+  <span>Domina la duela</span><svg><use href="#i-ball"/></svg><span>Ordena por WhatsApp</span><svg><use href="#i-ball"/></svg><span>Cancha y calle</span><svg><use href="#i-ball"/></svg><span>Streetball 2026</span><svg><use href="#i-ball"/></svg>
+  <span>Domina la duela</span><svg><use href="#i-ball"/></svg><span>Ordena por WhatsApp</span><svg><use href="#i-ball"/></svg><span>Cancha y calle</span><svg><use href="#i-ball"/></svg><span>Streetball 2026</span><svg><use href="#i-ball"/></svg>
+</div></div>
 
 <!-- ============ GALERÍA DE PRODUCTOS ============ -->
 <section class="gallery" id="galeria">
   <div class="container">
     <div class="section-head reveal">
-      <p class="eyebrow"><span class="dot"></span> GALERÍA</p>
       <h2>La Colección</h2>
-      <p class="section-sub">Pasa el cursor (o desliza) para ver todas las fotos. Toca una imagen para verla en grande y ordena directo por WhatsApp.</p>
+      <p class="section-sub">Toca una foto para verla en grande y ordena directo por WhatsApp.</p>
     </div>
 
     <!--
@@ -162,6 +145,7 @@
     <div class="filters reveal" role="group" aria-label="Filtrar por sección">
       <button class="filter-pill active" data-filter="todos" aria-pressed="true">Todos</button>
       <button class="filter-pill" data-filter="zapatillas" aria-pressed="false">Zapatillas</button>
+      <button class="filter-pill" data-filter="calcetas" aria-pressed="false">Calcetas</button>
       <button class="filter-pill" data-filter="pulseras" aria-pressed="false">Pulseras</button>
       <button class="filter-pill" data-filter="accesorios" aria-pressed="false">Accesorios</button>
       <button class="filter-pill" data-filter="llaveros" aria-pressed="false">Llaveros</button>
@@ -173,7 +157,6 @@
          ##################################################################### -->
     <div class="gallery-group" data-group="zapatillas">
     <div class="group-head reveal">
-      <span class="group-index">01</span>
       <h3 class="group-title">Zapatillas</h3>
       <span class="group-count"></span>
     </div>
@@ -202,6 +185,7 @@
           <span class="product-cat">Zapatillas · Retro</span>
           <!-- ✏️ NOMBRE DEL PRODUCTO (también se usa en el mensaje de WhatsApp) -->
           <h3 class="product-name">Nike KD4 "Easter"</h3>
+          <p class="product-desc">El retro de Kevin Durant en menta con acentos blancos y la correa cruzada que lo hizo famoso.</p> <!-- 📝 DESCRIPCIÓN -->
           <!-- 💲 PRECIO DEL PRODUCTO: cambia solo el número. Se envía tal cual en el mensaje de WhatsApp -->
           <p class="product-price"><span class="price-value">$3,299</span> <small>MXN</small></p>
           <button class="btn-wa btn-order" type="button"><svg><use href="#i-wa"/></svg> Ordenar por WhatsApp</button>
@@ -228,6 +212,7 @@
           <span class="product-cat">Zapatillas · Retro</span>
           <!-- ✏️ NOMBRE DEL PRODUCTO -->
           <h3 class="product-name">Nike KD4 "Yellow / Blue"</h3>
+          <p class="product-desc">KD4 en amarillo y azul con gráficos por todo el corte y correa ajustable al frente.</p> <!-- 📝 DESCRIPCIÓN -->
           <!-- 💲 PRECIO DEL PRODUCTO -->
           <p class="product-price"><span class="price-value">$3,499</span> <small>MXN</small></p>
           <button class="btn-wa btn-order" type="button"><svg><use href="#i-wa"/></svg> Ordenar por WhatsApp</button>
@@ -252,6 +237,7 @@
           <span class="product-cat">Zapatillas · Performance</span>
           <!-- ✏️ NOMBRE DEL PRODUCTO -->
           <h3 class="product-name">Nike Giannis "Peluche"</h3>
+          <p class="product-desc">Línea de Giannis en gris con agujetas verde neón, detalles rosas y textura afelpada.</p> <!-- 📝 DESCRIPCIÓN -->
           <!-- 💲 PRECIO DEL PRODUCTO -->
           <p class="product-price"><span class="price-value">$2,999</span> <small>MXN</small></p>
           <button class="btn-wa btn-order" type="button"><svg><use href="#i-wa"/></svg> Ordenar por WhatsApp</button>
@@ -479,11 +465,128 @@
 
 
     <!-- #####################################################################
+         SECCIÓN: CALCETAS  (PRUEBA: 5 modelos de muestra)
+         - Las imágenes son ilustraciones. Cambia los archivos 1, 2 y 3 de
+           PRODUCTOS/calcetas/<equipo>/ por tus fotos reales.
+         - El precio dice "Por definir": escribe el tuyo en price-value, ej. $150
+         - Cuando el producto sea real, borra la línea del badge "Muestra".
+         ##################################################################### -->
+    <div class="gallery-group" data-group="calcetas">
+    <div class="group-head reveal">
+      <h3 class="group-title">Calcetas</h3>
+      <span class="group-count"></span>
+    </div>
+    <div class="product-grid product-grid-5">
+
+      <!-- ========== Calceta Larga Lakers ========== -->
+      <article class="product-card reveal" data-ask="Mi talla es:">
+        <div class="product-media cover">
+          <!-- 📸 FOTOS (3) -->
+          <div class="slides">
+            <img class="slide" src="PRODUCTOS/calcetas/lakers/1.webp" alt="Calceta Larga Lakers, par de lado (ilustración)" loading="lazy"> <!-- FOTO 1 (portada) -->
+            <img class="slide" src="PRODUCTOS/calcetas/lakers/2.webp" alt="Calceta Larga Lakers, par de frente (ilustración)" loading="lazy">
+            <img class="slide" src="PRODUCTOS/calcetas/lakers/3.webp" alt="Calceta Larga Lakers, detalle del tejido (ilustración)" loading="lazy">
+          </div>
+          <span class="badge">Muestra</span>
+        </div>
+        <div class="product-info">
+          <span class="product-cat">Calcetas · NBA</span>
+          <h3 class="product-name">Calceta Larga Lakers</h3> <!-- ✏️ NOMBRE -->
+          <p class="product-desc">Morado con puño, talón y punta en dorado, y franjas retro en la caña.</p> <!-- 📝 DESCRIPCIÓN -->
+          <p class="product-price"><span class="price-value">Por definir</span></p> <!-- 💲 PRECIO -->
+          <button class="btn-wa btn-order" type="button"><svg><use href="#i-wa"/></svg> Ordenar por WhatsApp</button>
+        </div>
+      </article>
+
+      <!-- ========== Calceta Larga Bulls ========== -->
+      <article class="product-card reveal" data-ask="Mi talla es:">
+        <div class="product-media cover">
+          <!-- 📸 FOTOS (3) -->
+          <div class="slides">
+            <img class="slide" src="PRODUCTOS/calcetas/bulls/1.webp" alt="Calceta Larga Bulls, par de lado (ilustración)" loading="lazy"> <!-- FOTO 1 (portada) -->
+            <img class="slide" src="PRODUCTOS/calcetas/bulls/2.webp" alt="Calceta Larga Bulls, par de frente (ilustración)" loading="lazy">
+            <img class="slide" src="PRODUCTOS/calcetas/bulls/3.webp" alt="Calceta Larga Bulls, detalle del tejido (ilustración)" loading="lazy">
+          </div>
+          <span class="badge">Muestra</span>
+        </div>
+        <div class="product-info">
+          <span class="product-cat">Calcetas · NBA</span>
+          <h3 class="product-name">Calceta Larga Bulls</h3> <!-- ✏️ NOMBRE -->
+          <p class="product-desc">Roja con negro, doble línea blanca y CHICAGO a lo largo de la caña.</p> <!-- 📝 DESCRIPCIÓN -->
+          <p class="product-price"><span class="price-value">Por definir</span></p> <!-- 💲 PRECIO -->
+          <button class="btn-wa btn-order" type="button"><svg><use href="#i-wa"/></svg> Ordenar por WhatsApp</button>
+        </div>
+      </article>
+
+      <!-- ========== Calceta Larga Celtics ========== -->
+      <article class="product-card reveal" data-ask="Mi talla es:">
+        <div class="product-media cover">
+          <!-- 📸 FOTOS (3) -->
+          <div class="slides">
+            <img class="slide" src="PRODUCTOS/calcetas/celtics/1.webp" alt="Calceta Larga Celtics, par de lado (ilustración)" loading="lazy"> <!-- FOTO 1 (portada) -->
+            <img class="slide" src="PRODUCTOS/calcetas/celtics/2.webp" alt="Calceta Larga Celtics, par de frente (ilustración)" loading="lazy">
+            <img class="slide" src="PRODUCTOS/calcetas/celtics/3.webp" alt="Calceta Larga Celtics, detalle del tejido (ilustración)" loading="lazy">
+          </div>
+          <span class="badge">Muestra</span>
+        </div>
+        <div class="product-info">
+          <span class="product-cat">Calcetas · NBA</span>
+          <h3 class="product-name">Calceta Larga Celtics</h3> <!-- ✏️ NOMBRE -->
+          <p class="product-desc">Verde con cuatro aros blancos arriba, al estilo clásico de Boston.</p> <!-- 📝 DESCRIPCIÓN -->
+          <p class="product-price"><span class="price-value">Por definir</span></p> <!-- 💲 PRECIO -->
+          <button class="btn-wa btn-order" type="button"><svg><use href="#i-wa"/></svg> Ordenar por WhatsApp</button>
+        </div>
+      </article>
+
+      <!-- ========== Calceta Larga Warriors ========== -->
+      <article class="product-card reveal" data-ask="Mi talla es:">
+        <div class="product-media cover">
+          <!-- 📸 FOTOS (3) -->
+          <div class="slides">
+            <img class="slide" src="PRODUCTOS/calcetas/warriors/1.webp" alt="Calceta Larga Warriors, par de lado (ilustración)" loading="lazy"> <!-- FOTO 1 (portada) -->
+            <img class="slide" src="PRODUCTOS/calcetas/warriors/2.webp" alt="Calceta Larga Warriors, par de frente (ilustración)" loading="lazy">
+            <img class="slide" src="PRODUCTOS/calcetas/warriors/3.webp" alt="Calceta Larga Warriors, detalle del tejido (ilustración)" loading="lazy">
+          </div>
+          <span class="badge">Muestra</span>
+        </div>
+        <div class="product-info">
+          <span class="product-cat">Calcetas · NBA</span>
+          <h3 class="product-name">Calceta Larga Warriors</h3> <!-- ✏️ NOMBRE -->
+          <p class="product-desc">Azul rey con franja lateral dorada que baja hasta el talón.</p> <!-- 📝 DESCRIPCIÓN -->
+          <p class="product-price"><span class="price-value">Por definir</span></p> <!-- 💲 PRECIO -->
+          <button class="btn-wa btn-order" type="button"><svg><use href="#i-wa"/></svg> Ordenar por WhatsApp</button>
+        </div>
+      </article>
+
+      <!-- ========== Calceta Larga Knicks ========== -->
+      <article class="product-card reveal" data-ask="Mi talla es:">
+        <div class="product-media cover">
+          <!-- 📸 FOTOS (3) -->
+          <div class="slides">
+            <img class="slide" src="PRODUCTOS/calcetas/knicks/1.webp" alt="Calceta Larga Knicks, par de lado (ilustración)" loading="lazy"> <!-- FOTO 1 (portada) -->
+            <img class="slide" src="PRODUCTOS/calcetas/knicks/2.webp" alt="Calceta Larga Knicks, par de frente (ilustración)" loading="lazy">
+            <img class="slide" src="PRODUCTOS/calcetas/knicks/3.webp" alt="Calceta Larga Knicks, detalle del tejido (ilustración)" loading="lazy">
+          </div>
+          <span class="badge">Muestra</span>
+        </div>
+        <div class="product-info">
+          <span class="product-cat">Calcetas · NBA</span>
+          <h3 class="product-name">Calceta Larga Knicks</h3> <!-- ✏️ NOMBRE -->
+          <p class="product-desc">Azul con zigzag naranja y blanco inspirado en los noventa.</p> <!-- 📝 DESCRIPCIÓN -->
+          <p class="product-price"><span class="price-value">Por definir</span></p> <!-- 💲 PRECIO -->
+          <button class="btn-wa btn-order" type="button"><svg><use href="#i-wa"/></svg> Ordenar por WhatsApp</button>
+        </div>
+      </article>
+
+    </div>
+    </div>
+    <!-- ######## FIN SECCIÓN CALCETAS ######## -->
+
+    <!-- #####################################################################
          SECCIÓN: PULSERAS
          ##################################################################### -->
     <div class="gallery-group" data-group="pulseras">
     <div class="group-head reveal">
-      <span class="group-index">02</span>
       <h3 class="group-title">Pulseras</h3>
       <span class="group-count"></span>
     </div>
@@ -680,7 +783,6 @@
          ##################################################################### -->
     <div class="gallery-group" data-group="accesorios">
     <div class="group-head reveal">
-      <span class="group-index">03</span>
       <h3 class="group-title">Accesorios</h3>
       <span class="group-count"></span>
     </div>
@@ -688,7 +790,7 @@
       <div class="coming-soon reveal">
         <svg><use href="#i-ball"/></svg>
         <h4>Próximamente</h4>
-        <p>Calcetas, muñequeras, gorras y más. ¿Buscas algo en específico?</p>
+        <p>Muñequeras, gorras y más. ¿Buscas algo en específico?</p>
         <a href="#" class="btn btn-outline" target="_blank" rel="noopener" data-wa-message="Hola Calcetón 🏀, estoy buscando un accesorio:"><svg class="btn-ico"><use href="#i-wa"/></svg> Pregúntanos</a>
       </div>
     </div>
@@ -701,7 +803,6 @@
          ##################################################################### -->
     <div class="gallery-group" data-group="llaveros">
     <div class="group-head reveal">
-      <span class="group-index">04</span>
       <h3 class="group-title">Llaveros</h3>
       <span class="group-count"></span>
     </div>
@@ -722,7 +823,6 @@
          ##################################################################### -->
     <div class="gallery-group" data-group="mochilas">
     <div class="group-head reveal">
-      <span class="group-index">05</span>
       <h3 class="group-title">Mochilas</h3>
       <span class="group-count"></span>
     </div>
@@ -947,9 +1047,15 @@
 <section class="steps" id="como-ordenar">
   <div class="container">
     <div class="section-head reveal">
-      <p class="eyebrow"><span class="dot"></span> CÓMO ORDENAR</p>
       <h2>Tres Pases y a la Canasta</h2>
     </div>
+    <!-- JUGADA: el balón pasa por los tres pasos y termina en la canasta -->
+    <svg class="play" id="play" viewBox="0 0 1200 150" aria-hidden="true">
+      <path class="play-guide" d="M60 120 Q200 -40 460 116 Q640 10 860 116 Q1000 -70 1120 62"/>
+      <path class="play-path" id="playPath" d="M60 120 Q200 -40 460 116 Q640 10 860 116 Q1000 -70 1120 62"/>
+      <g class="play-hoop"><path d="M1092 66h56"/><path d="M1096 68l8 34h32l8-34M1110 68l6 34M1130 68l-6 34M1100 84h40"/></g>
+      <g id="playBall"><g><use href="#i-ball" x="-17" y="-17" width="34" height="34"/></g></g>
+    </svg>
     <div class="steps-grid">
       <div class="step reveal">
         <span class="step-num">01</span>
@@ -974,7 +1080,6 @@
 <section class="tournaments" id="torneos">
   <div class="container">
     <div class="section-head reveal">
-      <p class="eyebrow"><span class="dot dot-ring"></span> TORNEOS &amp; COLABORACIONES</p>
       <h2>Construyamos la Próxima Gran Cancha Juntos</h2>
       <p class="section-sub">Apoyamos a ligas locales, marcas y organizadores que impulsan el basketball urbano con <strong>equipamiento</strong>, <strong>patrocinio</strong>, <strong>gestión de espacios</strong> y <strong>premios</strong>.</p>
     </div>
@@ -1031,8 +1136,8 @@
         <h3>Alianzas &amp; Casos de Éxito</h3>
         <div class="marquee" aria-hidden="true">
           <div class="marquee-track">
-            <span class="pill">🏀 Liga Urbana CDMX</span><span class="pill">🏆 Copa Barrio 3x3</span><span class="pill">🔥 Streetball Nation</span><span class="pill">⭐ Junior Hoops League</span><span class="pill">🏀 Duela Norte Cup</span>
-            <span class="pill">🏀 Liga Urbana CDMX</span><span class="pill">🏆 Copa Barrio 3x3</span><span class="pill">🔥 Streetball Nation</span><span class="pill">⭐ Junior Hoops League</span><span class="pill">🏀 Duela Norte Cup</span>
+            <span class="pill">Liga Urbana CDMX</span><span class="pill">Copa Barrio 3x3</span><span class="pill">Streetball Nation</span><span class="pill">Junior Hoops League</span><span class="pill">Duela Norte Cup</span>
+            <span class="pill">Liga Urbana CDMX</span><span class="pill">Copa Barrio 3x3</span><span class="pill">Streetball Nation</span><span class="pill">Junior Hoops League</span><span class="pill">Duela Norte Cup</span>
           </div>
         </div>
         <ul class="case-list">
@@ -1073,6 +1178,7 @@
       <div class="footer-col">
         <h4>Galería</h4>
         <a href="#galeria" data-filter-link="zapatillas">Zapatillas</a>
+        <a href="#galeria" data-filter-link="calcetas">Calcetas</a>
         <a href="#galeria" data-filter-link="pulseras">Pulseras</a>
         <a href="#galeria" data-filter-link="accesorios">Accesorios</a>
         <a href="#galeria" data-filter-link="llaveros">Llaveros</a>
@@ -1090,6 +1196,7 @@
         <h4>Torneos</h4>
         <a href="#torneos">Solicitar Colaboración</a>
         <a href="#torneos">Casos de Éxito</a>
+        <a href="redes-sociales.html#videos">Videos de Basketball</a>
         <a href="redes-sociales.html">Redes Sociales</a>
       </div>
     </div>
@@ -1127,6 +1234,7 @@
   </div>
 </div>
 
-<script src="assets/js/galeria.js"></script>
+<script src="assets/js/canasta.js?v=3"></script>
+<script src="assets/js/galeria.js?v=3"></script>
 </body>
 </html>

@@ -10,7 +10,7 @@
   const WHATSAPP_NUMBER = '525585696675';
 
   /* Tiempo (ms) entre fotos cuando el carrusel avanza solo al pasar el cursor */
-  const AUTOPLAY_MS = 1800;
+  const AUTOPLAY_MS = 2000;
 
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
@@ -30,8 +30,9 @@
     document.body.classList.add('loaded');
     startCounters();
   };
-  window.addEventListener('load', () => setTimeout(finishLoading, 500));
-  setTimeout(finishLoading, 2500); // por si alguna imagen tarda demasiado
+  // Entra en cuanto cargan las letras; no espera a las fotos
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => setTimeout(finishLoading, 350));
+  setTimeout(finishLoading, 1400);
 
   /* ---------- Links genéricos de WhatsApp (data-wa-message) ---------- */
   $$('[data-wa-message]').forEach((a) => { a.href = waLink(a.dataset.waMessage); });
@@ -51,11 +52,15 @@
   /* ---------- Header + barra de progreso ---------- */
   const header = $('#siteHeader');
   const progress = $('#scrollProgress');
+  const progressBall = $('#progressBall');
   const onScroll = () => {
     const y = window.scrollY;
     header.classList.toggle('scrolled', y > 12);
     const max = document.documentElement.scrollHeight - window.innerHeight;
-    progress.style.transform = `scaleX(${max > 0 ? y / max : 0})`;
+    const p = max > 0 ? y / max : 0;
+    const x = p * document.documentElement.clientWidth;
+    progress.style.transform = `scaleX(${p})`;
+    progressBall.style.transform = `translateX(${x - 9}px) rotate(${x * 6.4}deg)`; // rueda sin patinar (radio 9px)
   };
   onScroll();
   window.addEventListener('scroll', onScroll, { passive: true });
@@ -103,19 +108,45 @@
     });
   }
 
-  /* ---------- Hero: luz que sigue al cursor + parallax del logo ---------- */
-  const hero = $('.hero');
-  const spot = $('#heroSpot');
-  const heroVisual = $('#heroVisual');
-  if (canHover && !reduceMotion) {
-    hero.addEventListener('mousemove', (e) => {
-      const r = hero.getBoundingClientRect();
-      const x = (e.clientX - r.left) / r.width;
-      const y = (e.clientY - r.top) / r.height;
-      spot.style.left = `${x * 100}%`;
-      spot.style.top = `${y * 100}%`;
-      heroVisual.style.translate = `${(x - .5) * -24}px ${(y - .5) * -24}px`;
-    });
+  /* ---------- Hero: canasta con física (assets/js/canasta.js) ---------- */
+  const shotCount = $('#shotCount');
+  let made = 0;
+  const hoop = window.montarCanasta($('#canasta'), {
+    logo: 'assets/img/logo-calceton.png',
+    alAnotar: () => {
+      made += 1;
+      shotCount.textContent = made;
+      $('#shotLabel').textContent = made === 1 ? 'canasta' : 'canastas';
+      shotCount.animate([{ transform: 'translateY(60%)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 320, easing: 'cubic-bezier(.23,1,.32,1)' });
+    },
+  });
+  $('#shotBtn').addEventListener('click', hoop.tirar);
+
+  /* ---------- Cómo ordenar: el balón recorre la jugada ---------- */
+  const play = $('#play');
+  if (play && !reduceMotion && 'IntersectionObserver' in window) {
+    const path = $('#playPath');
+    const ball = $('#playBall');
+    const len = path.getTotalLength();
+    path.style.strokeDasharray = len;
+    const place = (d) => {
+      const pt = path.getPointAtLength(d);
+      ball.setAttribute('transform', `translate(${pt.x} ${pt.y})`);
+      ball.firstElementChild.setAttribute('transform', `rotate(${d * 0.9})`);
+      path.style.strokeDashoffset = len - d;
+    };
+    place(0);
+    new IntersectionObserver(([en], io) => {
+      if (!en.isIntersecting) return;
+      io.disconnect();
+      const t0 = performance.now(), dur = 2600;
+      const tick = (now) => {
+        const p = Math.min((now - t0) / dur, 1);
+        place(len * p);
+        if (p < 1) requestAnimationFrame(tick); else play.classList.add('scored');
+      };
+      requestAnimationFrame(tick);
+    }, { threshold: 1 }).observe(play);
   }
 
   /* ---------- Reveal al hacer scroll (con escalonado) ---------- */
@@ -179,6 +210,7 @@
     const product = getProduct(card);
     let index = 0;
     let timer = null;
+    const stage = $('.slides', card);
 
     if (slides.length < 3 && !('fotoUnica' in card.dataset)) {
       console.warn(`[Calcetón] "${product.name}" tiene ${slides.length} foto(s). Se recomienda mínimo 3.`);
@@ -215,9 +247,23 @@
       media.append(counter, dots, bar);
     }
 
-    function go(i) {
+    function go(i, animate = true) {
+      const from = index;
+      const dir = i < from ? -1 : 1;
       index = (i + slides.length) % slides.length;
-      slides.forEach((s, k) => s.classList.toggle('is-active', k === index));
+      slides.forEach((s, k) => {
+        s.classList.toggle('is-active', k === index);
+        s.classList.toggle('is-prev', k === from && from !== index);
+      });
+      // La foto nueva entra barriendo sobre la anterior, que se desplaza un poco
+      if (animate && from !== index && !reduceMotion) {
+        const ease = { duration: 620, easing: 'cubic-bezier(.77,0,.175,1)' };
+        slides[index].animate([
+          { clipPath: dir > 0 ? 'inset(0 0 0 100%)' : 'inset(0 100% 0 0)', transform: `translateX(${dir * 14}%) scale(1.08)` },
+          { clipPath: 'inset(0 0 0 0)', transform: 'none' },
+        ], ease);
+        slides[from].animate([{ transform: 'none' }, { transform: `translateX(${dir * -14}%)` }], ease);
+      }
       $$('.slide-dot', dots).forEach((d, k) => d.classList.toggle('is-active', k === index));
       counter.textContent = `${index + 1} / ${slides.length}`;
       if (timer) restartBar();
@@ -234,10 +280,13 @@
     };
     const stop = () => { clearInterval(timer); timer = null; bar.classList.remove('run'); };
 
-    go(0);
+    go(0, false);
     if (canHover) {
       card.addEventListener('mouseenter', play);
-      card.addEventListener('mouseleave', () => { stop(); go(0); });
+      card.addEventListener('mouseleave', () => { stop(); if (index) go(0); });
+    } else if ('IntersectionObserver' in window) {
+      // En celular no hay cursor: avanza sola la tarjeta que está al centro de la pantalla
+      new IntersectionObserver(([en]) => (en.isIntersecting ? play() : stop()), { rootMargin: '-48% 0px -48% 0px' }).observe(media);
     }
 
     // Deslizar con el dedo
@@ -266,15 +315,16 @@
         const x = (e.clientX - r.left) / r.width;
         const y = (e.clientY - r.top) / r.height;
         card.classList.add('is-tilting');
-        card.style.setProperty('--ry', `${(x - .5) * 10}deg`);
-        card.style.setProperty('--rx', `${(.5 - y) * 10}deg`);
-        card.style.setProperty('--mx', `${x * 100}%`);
-        card.style.setProperty('--my', `${y * 100}%`);
+        card.style.setProperty('--ry', `${(x - .5) * 6}deg`);
+        card.style.setProperty('--rx', `${(.5 - y) * 6}deg`);
+        // La foto se mueve en sentido contrario al cursor para dar profundidad
+        stage.style.transform = `translate(${(.5 - x) * 26}px, ${(.5 - y) * 26}px) scale(1.09)`;
       });
       card.addEventListener('mouseleave', () => {
         card.classList.remove('is-tilting');
         card.style.setProperty('--rx', '0deg');
         card.style.setProperty('--ry', '0deg');
+        stage.style.transform = '';
       });
     }
   });
@@ -305,7 +355,18 @@
       });
     });
   };
-  pills.forEach((p) => p.addEventListener('click', () => applyFilter(p.dataset.filter)));
+  pills.forEach((p) => {
+    const f = p.dataset.filter;
+    const n = f === 'todos' ? cards.length : $$('.product-card', groups.find((g) => g.dataset.group === f)).length;
+    if (n) p.insertAdjacentHTML('beforeend', `<span class="pill-n">${n}</span>`);
+    p.addEventListener('click', () => {
+      applyFilter(f);
+      // Si ya bajaste, regresa al inicio de la lista filtrada
+      const bar = $('.filters');
+      const top = bar.parentElement.getBoundingClientRect().top + window.scrollY + bar.previousElementSibling.offsetHeight;
+      if (window.scrollY > top) window.scrollTo({ top, behavior: reduceMotion ? 'auto' : 'smooth' });
+    });
+  });
   $$('[data-filter-link]').forEach((l) => l.addEventListener('click', () => applyFilter(l.dataset.filterLink)));
 
   /* ---------- Visor de fotos (lightbox) ---------- */
