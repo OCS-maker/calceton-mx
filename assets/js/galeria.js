@@ -334,6 +334,26 @@
 
   /* ---------- Secciones de la galería + filtros ---------- */
   const groups = $$('.gallery-group');
+
+  /* ---------- Carga rápida: la galería se arma por partes cuando la portada ya se ve ---------- */
+  const armarTodo = () => {
+    document.documentElement.classList.remove('rapida');
+    groups.forEach((g) => { g.style.contentVisibility = ''; });
+  };
+  if (document.documentElement.classList.contains('rapida')) {
+    const libre = window.requestIdleCallback ? (f) => requestIdleCallback(f, { timeout: 400 }) : (f) => setTimeout(f, 60);
+    const cola = groups.slice();
+    const siguiente = () => {
+      const g = cola.shift();
+      if (!g) { armarTodo(); return; }
+      g.style.contentVisibility = 'visible';
+      libre(siguiente);
+    };
+    document.addEventListener('calceton:listo', () => libre(siguiente), { once: true });
+    // Si alguien toca un enlace o un filtro antes de terminar, se arma todo de inmediato
+    document.addEventListener('click', armarTodo, { once: true, capture: true });
+    document.addEventListener('keydown', armarTodo, { once: true, capture: true });
+  }
   groups.forEach((g) => {
     const n = $$('.product-card', g).length;
     $('.group-count', g).textContent = n ? `${n} ${n === 1 ? 'producto' : 'productos'}` : 'Próximamente';

@@ -14,12 +14,12 @@
 <meta property="og:url" content="https://ocs-maker.github.io/calceton-mx/">
 <meta name="twitter:card" content="summary_large_image">
 <!-- LOGO (favicon). Si cambias el logo, reemplaza assets/img/logo-calceton.png -->
-<link rel="icon" href="assets/img/logo-calceton.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/galeria.css?v=5">
-<link rel="stylesheet" href="assets/css/olas.css?v=5">
+<link rel="icon" type="image/png" href="assets/img/icono.png">
+<link rel="apple-touch-icon" href="assets/img/icono.png">
+<link rel="preload" href="assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/galeria.css?v=6">
+<link rel="stylesheet" href="assets/css/olas.css?v=6">
 <link rel="prefetch" href="redes-sociales.html">
 <script>
 (function () {
@@ -27,6 +27,9 @@
   try { if (localStorage.getItem('calceton-theme') === 'light') t = 'light'; } catch (e) {}
   document.documentElement.setAttribute('data-theme', t);
   document.documentElement.classList.add('js');
+  // Primero la portada, luego la galería (solo en una visita nueva que empieza arriba)
+  var n = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+  if (!location.hash && n && n.type === 'navigate') document.documentElement.classList.add('rapida');
 })();
 </script>
 </head>
@@ -98,19 +101,19 @@
 <section class="hero" id="top">
   <div class="container hero-grid">
     <div class="hero-copy">
-      <p class="hero-kicker hero-fade" style="--d:.1s">Temporada 2026, Streetball Collection</p>
+      <p class="hero-kicker hero-fade" style="--d:0s">Temporada 2026, Streetball Collection</p>
       <h1 class="hero-title">
-        <span class="line"><span style="--d:.15s">DOMINA</span></span>
-        <span class="line"><span style="--d:.3s">LA <em class="outline-text">DUELA</em></span></span>
+        <span class="line"><span style="--d:.04s">DOMINA</span></span>
+        <span class="line"><span style="--d:.12s">LA <em class="outline-text">DUELA</em></span></span>
       </h1>
-      <p class="hero-subtitle hero-fade" style="--d:.5s">Rendimiento de cancha, actitud de calle. Explora la galería y ordena tu par directo por WhatsApp.</p>
-      <div class="hero-cta hero-fade" style="--d:.65s">
+      <p class="hero-subtitle hero-fade" style="--d:.18s">Rendimiento de cancha, actitud de calle. Explora la galería y ordena tu par directo por WhatsApp.</p>
+      <div class="hero-cta hero-fade" style="--d:.24s">
         <a href="#galeria" class="btn btn-primary">Ver galería</a>
         <a href="#" class="btn btn-outline" target="_blank" rel="noopener" data-wa-message="Hola Calcetón 🏀, quiero información de sus productos.">
           <svg class="btn-ico"><use href="#i-wa"/></svg> Ordenar por WhatsApp
         </a>
       </div>
-      <div class="hero-stats hero-fade" style="--d:.8s">
+      <div class="hero-stats hero-fade" style="--d:.3s">
         <div><strong data-count="500" data-prefix="+">+500</strong><span>Torneos apoyados</span></div>
         <div><strong data-count="10" data-prefix="+" data-suffix="K">+10K</strong><span>Atletas activos</span></div>
         <div><strong data-count="24">24</strong><span>Ciudades</span></div>
@@ -187,7 +190,7 @@
             - El texto "alt" describe la foto (importante para accesibilidad).
           -->
           <div class="slides">
-            <img class="slide" src="PRODUCTOS/nikekd4greeneaster.webp"  alt="Nike KD4 Easter — vista lateral" loading="lazy">   <!-- FOTO 1 (portada) -->
+            <img class="slide" src="PRODUCTOS/nikekd4greeneaster.webp" srcset="PRODUCTOS/nikekd4greeneaster-720.webp 720w, PRODUCTOS/nikekd4greeneaster.webp 1200w" sizes="(max-width: 600px) 92vw, (max-width: 980px) 45vw, 300px"  alt="Nike KD4 Easter — vista lateral" loading="lazy">   <!-- FOTO 1 (portada) -->
             <img class="slide" src="PRODUCTOS/nikekd4greeneaster2.webp" alt="Nike KD4 Easter — foto 2" loading="lazy">          <!-- FOTO 2 -->
             <img class="slide" src="PRODUCTOS/nikekd4greeneaster3.webp" alt="Nike KD4 Easter — foto 3" loading="lazy">          <!-- FOTO 3 -->
           </div>
@@ -238,7 +241,7 @@
         <div class="product-media">
           <!-- 📸 FOTOS DEL PRODUCTO (MÍNIMO 3) -->
           <div class="slides">
-            <img class="slide" src="PRODUCTOS/nikeguiannis7peluche.webp"  alt="Nike Peluche — par completo" loading="lazy"> <!-- FOTO 1 (portada) -->
+            <img class="slide" src="PRODUCTOS/nikeguiannis7peluche.webp" srcset="PRODUCTOS/nikeguiannis7peluche-720.webp 720w, PRODUCTOS/nikeguiannis7peluche.webp 1200w" sizes="(max-width: 600px) 92vw, (max-width: 980px) 45vw, 300px"  alt="Nike Peluche — par completo" loading="lazy"> <!-- FOTO 1 (portada) -->
             <img class="slide" src="PRODUCTOS/nikeguiannis7peluche2.webp" alt="Nike Peluche — foto 2" loading="lazy">       <!-- FOTO 2 -->
             <img class="slide" src="PRODUCTOS/nikeguiannis7peluche3.webp" alt="Nike Peluche — foto 3" loading="lazy">       <!-- FOTO 3 -->
             <img class="slide" src="PRODUCTOS/nikeguiannis7peluche4.webp" alt="Nike Peluche — foto 4" loading="lazy">       <!-- FOTO 4 -->
@@ -268,7 +271,7 @@
         <div class="product-media">
           <!-- 📸 FOTOS (4) -->
           <div class="slides">
-            <img class="slide" src="PRODUCTOS/tenis/curry-3z-morado/1.webp" alt="Curry 3Z morado, foto 1" loading="lazy"> <!-- FOTO 1 (portada) -->
+            <img class="slide" src="PRODUCTOS/tenis/curry-3z-morado/1.webp" srcset="PRODUCTOS/tenis/curry-3z-morado/1-720.webp 720w, PRODUCTOS/tenis/curry-3z-morado/1.webp 1200w" sizes="(max-width: 600px) 92vw, (max-width: 980px) 45vw, 300px" alt="Curry 3Z morado, foto 1" loading="lazy"> <!-- FOTO 1 (portada) -->
             <img class="slide" src="PRODUCTOS/tenis/curry-3z-morado/2.webp" alt="Curry 3Z morado, foto 2" loading="lazy">
             <img class="slide" src="PRODUCTOS/tenis/curry-3z-morado/3.webp" alt="Curry 3Z morado, foto 3" loading="lazy">
             <img class="slide" src="PRODUCTOS/tenis/curry-3z-morado/4.webp" alt="Curry 3Z morado, foto 4" loading="lazy">
@@ -289,7 +292,7 @@
         <div class="product-media">
           <!-- 📸 FOTOS (5) -->
           <div class="slides">
-            <img class="slide" src="PRODUCTOS/tenis/giannis-freak-7-deception/1.webp" alt="Giannis Freak 7 Deception, foto 1" loading="lazy"> <!-- FOTO 1 (portada) -->
+            <img class="slide" src="PRODUCTOS/tenis/giannis-freak-7-deception/1.webp" srcset="PRODUCTOS/tenis/giannis-freak-7-deception/1-720.webp 720w, PRODUCTOS/tenis/giannis-freak-7-deception/1.webp 1200w" sizes="(max-width: 600px) 92vw, (max-width: 980px) 45vw, 300px" alt="Giannis Freak 7 Deception, foto 1" loading="lazy"> <!-- FOTO 1 (portada) -->
             <img class="slide" src="PRODUCTOS/tenis/giannis-freak-7-deception/2.webp" alt="Giannis Freak 7 Deception, foto 2" loading="lazy">
             <img class="slide" src="PRODUCTOS/tenis/giannis-freak-7-deception/3.webp" alt="Giannis Freak 7 Deception, foto 3" loading="lazy">
             <img class="slide" src="PRODUCTOS/tenis/giannis-freak-7-deception/4.webp" alt="Giannis Freak 7 Deception, foto 4" loading="lazy">
@@ -353,7 +356,7 @@
         <div class="product-media">
           <!-- 📸 FOTOS (7) -->
           <div class="slides">
-            <img class="slide" src="PRODUCTOS/tenis/ja-morant-4/1.webp" alt="Ja Morant verde y azul marino, foto 1" loading="lazy"> <!-- FOTO 1 (portada) -->
+            <img class="slide" src="PRODUCTOS/tenis/ja-morant-4/1.webp" srcset="PRODUCTOS/tenis/ja-morant-4/1-720.webp 720w, PRODUCTOS/tenis/ja-morant-4/1.webp 1200w" sizes="(max-width: 600px) 92vw, (max-width: 980px) 45vw, 300px" alt="Ja Morant verde y azul marino, foto 1" loading="lazy"> <!-- FOTO 1 (portada) -->
             <img class="slide" src="PRODUCTOS/tenis/ja-morant-4/2.webp" alt="Ja Morant verde y azul marino, foto 2" loading="lazy">
             <img class="slide" src="PRODUCTOS/tenis/ja-morant-4/3.webp" alt="Ja Morant verde y azul marino, foto 3" loading="lazy">
             <img class="slide" src="PRODUCTOS/tenis/ja-morant-4/4.webp" alt="Ja Morant verde y azul marino, foto 4" loading="lazy">
@@ -376,7 +379,7 @@
         <div class="product-media">
           <!-- 📸 FOTOS (4) -->
           <div class="slides">
-            <img class="slide" src="PRODUCTOS/tenis/kobe-orange/1.webp" alt="Kobe naranja, foto 1" loading="lazy"> <!-- FOTO 1 (portada) -->
+            <img class="slide" src="PRODUCTOS/tenis/kobe-orange/1.webp" srcset="PRODUCTOS/tenis/kobe-orange/1-720.webp 720w, PRODUCTOS/tenis/kobe-orange/1.webp 1125w" sizes="(max-width: 600px) 92vw, (max-width: 980px) 45vw, 300px" alt="Kobe naranja, foto 1" loading="lazy"> <!-- FOTO 1 (portada) -->
             <img class="slide" src="PRODUCTOS/tenis/kobe-orange/2.webp" alt="Kobe naranja, foto 2" loading="lazy">
             <img class="slide" src="PRODUCTOS/tenis/kobe-orange/3.webp" alt="Kobe naranja, foto 3" loading="lazy">
             <img class="slide" src="PRODUCTOS/tenis/kobe-orange/4.webp" alt="Kobe naranja, foto 4" loading="lazy">
@@ -397,7 +400,7 @@
         <div class="product-media">
           <!-- 📸 FOTOS (4) -->
           <div class="slides">
-            <img class="slide" src="PRODUCTOS/tenis/luka-doncic/1.webp" alt="Luka verde menta, foto 1" loading="lazy"> <!-- FOTO 1 (portada) -->
+            <img class="slide" src="PRODUCTOS/tenis/luka-doncic/1.webp" srcset="PRODUCTOS/tenis/luka-doncic/1-720.webp 720w, PRODUCTOS/tenis/luka-doncic/1.webp 1126w" sizes="(max-width: 600px) 92vw, (max-width: 980px) 45vw, 300px" alt="Luka verde menta, foto 1" loading="lazy"> <!-- FOTO 1 (portada) -->
             <img class="slide" src="PRODUCTOS/tenis/luka-doncic/2.webp" alt="Luka verde menta, foto 2" loading="lazy">
             <img class="slide" src="PRODUCTOS/tenis/luka-doncic/3.webp" alt="Luka verde menta, foto 3" loading="lazy">
             <img class="slide" src="PRODUCTOS/tenis/luka-doncic/4.webp" alt="Luka verde menta, foto 4" loading="lazy">
@@ -417,7 +420,7 @@
         <div class="product-media">
           <!-- 📸 FOTOS (4) -->
           <div class="slides">
-            <img class="slide" src="PRODUCTOS/tenis/sabrina-2-gris/1.webp" alt="Sabrina 2 gris, foto 1" loading="lazy"> <!-- FOTO 1 (portada) -->
+            <img class="slide" src="PRODUCTOS/tenis/sabrina-2-gris/1.webp" srcset="PRODUCTOS/tenis/sabrina-2-gris/1-720.webp 720w, PRODUCTOS/tenis/sabrina-2-gris/1.webp 1200w" sizes="(max-width: 600px) 92vw, (max-width: 980px) 45vw, 300px" alt="Sabrina 2 gris, foto 1" loading="lazy"> <!-- FOTO 1 (portada) -->
             <img class="slide" src="PRODUCTOS/tenis/sabrina-2-gris/2.webp" alt="Sabrina 2 gris, foto 2" loading="lazy">
             <img class="slide" src="PRODUCTOS/tenis/sabrina-2-gris/3.webp" alt="Sabrina 2 gris, foto 3" loading="lazy">
             <img class="slide" src="PRODUCTOS/tenis/sabrina-2-gris/4.webp" alt="Sabrina 2 gris, foto 4" loading="lazy">
@@ -437,7 +440,7 @@
         <div class="product-media">
           <!-- 📸 FOTOS (2) -->
           <div class="slides">
-            <img class="slide" src="PRODUCTOS/tenis/sabrina-3/1.webp" alt="Sabrina 3 rosa, foto 1" loading="lazy"> <!-- FOTO 1 (portada) -->
+            <img class="slide" src="PRODUCTOS/tenis/sabrina-3/1.webp" srcset="PRODUCTOS/tenis/sabrina-3/1-720.webp 720w, PRODUCTOS/tenis/sabrina-3/1.webp 1127w" sizes="(max-width: 600px) 92vw, (max-width: 980px) 45vw, 300px" alt="Sabrina 3 rosa, foto 1" loading="lazy"> <!-- FOTO 1 (portada) -->
             <img class="slide" src="PRODUCTOS/tenis/sabrina-3/2.webp" alt="Sabrina 3 rosa, foto 2" loading="lazy">
           </div>
           <span class="badge">Nuevo</span>
@@ -456,7 +459,7 @@
         <div class="product-media">
           <!-- 📸 FOTOS (4) -->
           <div class="slides">
-            <img class="slide" src="PRODUCTOS/tenis/sabrina-verde-shock/1.webp" alt="Sabrina verde shock, foto 1" loading="lazy"> <!-- FOTO 1 (portada) -->
+            <img class="slide" src="PRODUCTOS/tenis/sabrina-verde-shock/1.webp" srcset="PRODUCTOS/tenis/sabrina-verde-shock/1-720.webp 720w, PRODUCTOS/tenis/sabrina-verde-shock/1.webp 1200w" sizes="(max-width: 600px) 92vw, (max-width: 980px) 45vw, 300px" alt="Sabrina verde shock, foto 1" loading="lazy"> <!-- FOTO 1 (portada) -->
             <img class="slide" src="PRODUCTOS/tenis/sabrina-verde-shock/2.webp" alt="Sabrina verde shock, foto 2" loading="lazy">
             <img class="slide" src="PRODUCTOS/tenis/sabrina-verde-shock/3.webp" alt="Sabrina verde shock, foto 3" loading="lazy">
             <img class="slide" src="PRODUCTOS/tenis/sabrina-verde-shock/4.webp" alt="Sabrina verde shock, foto 4" loading="lazy">
@@ -492,7 +495,7 @@
         <div class="product-media">
           <!-- 📸 FOTOS (4) -->
           <div class="slides">
-            <img class="slide" src="PRODUCTOS/playeras/manga-corta-negra/1.webp" alt="Licra Manga Corta Negra Calcetón, frente" loading="lazy"> <!-- FOTO 1 (portada) -->
+            <img class="slide" src="PRODUCTOS/playeras/manga-corta-negra/1.webp" srcset="PRODUCTOS/playeras/manga-corta-negra/1-720.webp 720w, PRODUCTOS/playeras/manga-corta-negra/1.webp 1120w" sizes="(max-width: 600px) 92vw, (max-width: 980px) 45vw, 300px" alt="Licra Manga Corta Negra Calcetón, frente" loading="lazy"> <!-- FOTO 1 (portada) -->
             <img class="slide" src="PRODUCTOS/playeras/manga-corta-negra/2.webp" alt="Licra Manga Corta Negra Calcetón, de lado, tres cuartos" loading="lazy">
             <img class="slide" src="PRODUCTOS/playeras/manga-corta-negra/3.webp" alt="Licra Manga Corta Negra Calcetón, costado con logo en la manga" loading="lazy">
             <img class="slide" src="PRODUCTOS/playeras/manga-corta-negra/4.webp" alt="Licra Manga Corta Negra Calcetón, espalda" loading="lazy">
@@ -513,7 +516,7 @@
         <div class="product-media">
           <!-- 📸 FOTOS (4) -->
           <div class="slides">
-            <img class="slide" src="PRODUCTOS/playeras/manga-corta-blanca/1.webp" alt="Licra Manga Corta Blanca Calcetón, frente" loading="lazy"> <!-- FOTO 1 (portada) -->
+            <img class="slide" src="PRODUCTOS/playeras/manga-corta-blanca/1.webp" srcset="PRODUCTOS/playeras/manga-corta-blanca/1-720.webp 720w, PRODUCTOS/playeras/manga-corta-blanca/1.webp 1120w" sizes="(max-width: 600px) 92vw, (max-width: 980px) 45vw, 300px" alt="Licra Manga Corta Blanca Calcetón, frente" loading="lazy"> <!-- FOTO 1 (portada) -->
             <img class="slide" src="PRODUCTOS/playeras/manga-corta-blanca/2.webp" alt="Licra Manga Corta Blanca Calcetón, de lado, tres cuartos" loading="lazy">
             <img class="slide" src="PRODUCTOS/playeras/manga-corta-blanca/3.webp" alt="Licra Manga Corta Blanca Calcetón, costado con logo en la manga" loading="lazy">
             <img class="slide" src="PRODUCTOS/playeras/manga-corta-blanca/4.webp" alt="Licra Manga Corta Blanca Calcetón, espalda" loading="lazy">
@@ -534,7 +537,7 @@
         <div class="product-media">
           <!-- 📸 FOTOS (4) -->
           <div class="slides">
-            <img class="slide" src="PRODUCTOS/playeras/una-manga-negra/1.webp" alt="Licra Una Manga Negra Calcetón, frente" loading="lazy"> <!-- FOTO 1 (portada) -->
+            <img class="slide" src="PRODUCTOS/playeras/una-manga-negra/1.webp" srcset="PRODUCTOS/playeras/una-manga-negra/1-720.webp 720w, PRODUCTOS/playeras/una-manga-negra/1.webp 1120w" sizes="(max-width: 600px) 92vw, (max-width: 980px) 45vw, 300px" alt="Licra Una Manga Negra Calcetón, frente" loading="lazy"> <!-- FOTO 1 (portada) -->
             <img class="slide" src="PRODUCTOS/playeras/una-manga-negra/2.webp" alt="Licra Una Manga Negra Calcetón, de lado, tres cuartos" loading="lazy">
             <img class="slide" src="PRODUCTOS/playeras/una-manga-negra/3.webp" alt="Licra Una Manga Negra Calcetón, costado con logo en la muñeca" loading="lazy">
             <img class="slide" src="PRODUCTOS/playeras/una-manga-negra/4.webp" alt="Licra Una Manga Negra Calcetón, espalda" loading="lazy">
@@ -555,7 +558,7 @@
         <div class="product-media">
           <!-- 📸 FOTOS (4) -->
           <div class="slides">
-            <img class="slide" src="PRODUCTOS/playeras/una-manga-blanca/1.webp" alt="Licra Una Manga Blanca Calcetón, frente" loading="lazy"> <!-- FOTO 1 (portada) -->
+            <img class="slide" src="PRODUCTOS/playeras/una-manga-blanca/1.webp" srcset="PRODUCTOS/playeras/una-manga-blanca/1-720.webp 720w, PRODUCTOS/playeras/una-manga-blanca/1.webp 1120w" sizes="(max-width: 600px) 92vw, (max-width: 980px) 45vw, 300px" alt="Licra Una Manga Blanca Calcetón, frente" loading="lazy"> <!-- FOTO 1 (portada) -->
             <img class="slide" src="PRODUCTOS/playeras/una-manga-blanca/2.webp" alt="Licra Una Manga Blanca Calcetón, de lado, tres cuartos" loading="lazy">
             <img class="slide" src="PRODUCTOS/playeras/una-manga-blanca/3.webp" alt="Licra Una Manga Blanca Calcetón, costado con logo en la muñeca" loading="lazy">
             <img class="slide" src="PRODUCTOS/playeras/una-manga-blanca/4.webp" alt="Licra Una Manga Blanca Calcetón, espalda" loading="lazy">
@@ -593,7 +596,7 @@
         <div class="product-media cover">
           <!-- 📸 FOTOS (3) -->
           <div class="slides">
-            <img class="slide" src="PRODUCTOS/calcetas/lakers/1.webp" alt="Calceta Larga Lakers, par de lado (ilustración)" loading="lazy"> <!-- FOTO 1 (portada) -->
+            <img class="slide" src="PRODUCTOS/calcetas/lakers/1.webp" srcset="PRODUCTOS/calcetas/lakers/1-720.webp 720w, PRODUCTOS/calcetas/lakers/1.webp 1200w" sizes="(max-width: 600px) 92vw, (max-width: 980px) 45vw, 300px" alt="Calceta Larga Lakers, par de lado (ilustración)" loading="lazy"> <!-- FOTO 1 (portada) -->
             <img class="slide" src="PRODUCTOS/calcetas/lakers/2.webp" alt="Calceta Larga Lakers, par de frente (ilustración)" loading="lazy">
             <img class="slide" src="PRODUCTOS/calcetas/lakers/3.webp" alt="Calceta Larga Lakers, detalle del tejido (ilustración)" loading="lazy">
           </div>
@@ -613,7 +616,7 @@
         <div class="product-media cover">
           <!-- 📸 FOTOS (3) -->
           <div class="slides">
-            <img class="slide" src="PRODUCTOS/calcetas/bulls/1.webp" alt="Calceta Larga Bulls, par de lado (ilustración)" loading="lazy"> <!-- FOTO 1 (portada) -->
+            <img class="slide" src="PRODUCTOS/calcetas/bulls/1.webp" srcset="PRODUCTOS/calcetas/bulls/1-720.webp 720w, PRODUCTOS/calcetas/bulls/1.webp 1200w" sizes="(max-width: 600px) 92vw, (max-width: 980px) 45vw, 300px" alt="Calceta Larga Bulls, par de lado (ilustración)" loading="lazy"> <!-- FOTO 1 (portada) -->
             <img class="slide" src="PRODUCTOS/calcetas/bulls/2.webp" alt="Calceta Larga Bulls, par de frente (ilustración)" loading="lazy">
             <img class="slide" src="PRODUCTOS/calcetas/bulls/3.webp" alt="Calceta Larga Bulls, detalle del tejido (ilustración)" loading="lazy">
           </div>
@@ -633,7 +636,7 @@
         <div class="product-media cover">
           <!-- 📸 FOTOS (3) -->
           <div class="slides">
-            <img class="slide" src="PRODUCTOS/calcetas/celtics/1.webp" alt="Calceta Larga Celtics, par de lado (ilustración)" loading="lazy"> <!-- FOTO 1 (portada) -->
+            <img class="slide" src="PRODUCTOS/calcetas/celtics/1.webp" srcset="PRODUCTOS/calcetas/celtics/1-720.webp 720w, PRODUCTOS/calcetas/celtics/1.webp 1200w" sizes="(max-width: 600px) 92vw, (max-width: 980px) 45vw, 300px" alt="Calceta Larga Celtics, par de lado (ilustración)" loading="lazy"> <!-- FOTO 1 (portada) -->
             <img class="slide" src="PRODUCTOS/calcetas/celtics/2.webp" alt="Calceta Larga Celtics, par de frente (ilustración)" loading="lazy">
             <img class="slide" src="PRODUCTOS/calcetas/celtics/3.webp" alt="Calceta Larga Celtics, detalle del tejido (ilustración)" loading="lazy">
           </div>
@@ -653,7 +656,7 @@
         <div class="product-media cover">
           <!-- 📸 FOTOS (3) -->
           <div class="slides">
-            <img class="slide" src="PRODUCTOS/calcetas/warriors/1.webp" alt="Calceta Larga Warriors, par de lado (ilustración)" loading="lazy"> <!-- FOTO 1 (portada) -->
+            <img class="slide" src="PRODUCTOS/calcetas/warriors/1.webp" srcset="PRODUCTOS/calcetas/warriors/1-720.webp 720w, PRODUCTOS/calcetas/warriors/1.webp 1200w" sizes="(max-width: 600px) 92vw, (max-width: 980px) 45vw, 300px" alt="Calceta Larga Warriors, par de lado (ilustración)" loading="lazy"> <!-- FOTO 1 (portada) -->
             <img class="slide" src="PRODUCTOS/calcetas/warriors/2.webp" alt="Calceta Larga Warriors, par de frente (ilustración)" loading="lazy">
             <img class="slide" src="PRODUCTOS/calcetas/warriors/3.webp" alt="Calceta Larga Warriors, detalle del tejido (ilustración)" loading="lazy">
           </div>
@@ -673,7 +676,7 @@
         <div class="product-media cover">
           <!-- 📸 FOTOS (3) -->
           <div class="slides">
-            <img class="slide" src="PRODUCTOS/calcetas/knicks/1.webp" alt="Calceta Larga Knicks, par de lado (ilustración)" loading="lazy"> <!-- FOTO 1 (portada) -->
+            <img class="slide" src="PRODUCTOS/calcetas/knicks/1.webp" srcset="PRODUCTOS/calcetas/knicks/1-720.webp 720w, PRODUCTOS/calcetas/knicks/1.webp 1200w" sizes="(max-width: 600px) 92vw, (max-width: 980px) 45vw, 300px" alt="Calceta Larga Knicks, par de lado (ilustración)" loading="lazy"> <!-- FOTO 1 (portada) -->
             <img class="slide" src="PRODUCTOS/calcetas/knicks/2.webp" alt="Calceta Larga Knicks, par de frente (ilustración)" loading="lazy">
             <img class="slide" src="PRODUCTOS/calcetas/knicks/3.webp" alt="Calceta Larga Knicks, detalle del tejido (ilustración)" loading="lazy">
           </div>
@@ -715,7 +718,7 @@
       <article class="product-card reveal" data-foto-unica data-ask="Color y cantidad que quiero:">
         <div class="product-media cover">
           <div class="slides">
-            <img class="slide" src="PRODUCTOS/6173eb6c-aa11-46ed-ab1f-75d0aa792f25.webp" alt="Pulsera Ja Morant: azul, verde, rosa o negra" loading="lazy"> <!-- 📸 FOTO -->
+            <img class="slide" src="PRODUCTOS/6173eb6c-aa11-46ed-ab1f-75d0aa792f25.webp" srcset="PRODUCTOS/6173eb6c-aa11-46ed-ab1f-75d0aa792f25-720.webp 720w, PRODUCTOS/6173eb6c-aa11-46ed-ab1f-75d0aa792f25.webp 1200w" sizes="(max-width: 600px) 92vw, (max-width: 980px) 45vw, 300px" alt="Pulsera Ja Morant: azul, verde, rosa o negra" loading="lazy"> <!-- 📸 FOTO -->
           </div>
           <span class="badge">Signature</span>
         </div>
@@ -732,7 +735,7 @@
       <article class="product-card reveal" data-foto-unica data-ask="Color y cantidad que quiero:">
         <div class="product-media cover">
           <div class="slides">
-            <img class="slide" src="PRODUCTOS/ace9dc17-318f-4db8-b956-fdb1de5935b7.webp" alt="Pulsera Ja Morant Rip City: blanca o negra" loading="lazy"> <!-- 📸 FOTO -->
+            <img class="slide" src="PRODUCTOS/ace9dc17-318f-4db8-b956-fdb1de5935b7.webp" srcset="PRODUCTOS/ace9dc17-318f-4db8-b956-fdb1de5935b7-720.webp 720w, PRODUCTOS/ace9dc17-318f-4db8-b956-fdb1de5935b7.webp 1200w" sizes="(max-width: 600px) 92vw, (max-width: 980px) 45vw, 300px" alt="Pulsera Ja Morant Rip City: blanca o negra" loading="lazy"> <!-- 📸 FOTO -->
           </div>
           <span class="badge">Signature</span>
         </div>
@@ -749,7 +752,7 @@
       <article class="product-card reveal" data-foto-unica data-ask="Color y cantidad que quiero:">
         <div class="product-media cover">
           <div class="slides">
-            <img class="slide" src="PRODUCTOS/9879ef1c-ddbc-4db7-8038-3bf76f94e848.webp" alt="Pulsera Kobe Bryant: blanca con estrellas" loading="lazy"> <!-- 📸 FOTO -->
+            <img class="slide" src="PRODUCTOS/9879ef1c-ddbc-4db7-8038-3bf76f94e848.webp" srcset="PRODUCTOS/9879ef1c-ddbc-4db7-8038-3bf76f94e848-720.webp 720w, PRODUCTOS/9879ef1c-ddbc-4db7-8038-3bf76f94e848.webp 1200w" sizes="(max-width: 600px) 92vw, (max-width: 980px) 45vw, 300px" alt="Pulsera Kobe Bryant: blanca con estrellas" loading="lazy"> <!-- 📸 FOTO -->
           </div>
           <span class="badge">Signature</span>
         </div>
@@ -766,7 +769,7 @@
       <article class="product-card reveal" data-foto-unica data-ask="Color y cantidad que quiero:">
         <div class="product-media cover">
           <div class="slides">
-            <img class="slide" src="PRODUCTOS/148a36c6-b91c-4ece-a3e7-1d3e2a6aab78.webp" alt="Pulsera Kobe &amp; Gigi: blanca, gris o negra" loading="lazy"> <!-- 📸 FOTO -->
+            <img class="slide" src="PRODUCTOS/148a36c6-b91c-4ece-a3e7-1d3e2a6aab78.webp" srcset="PRODUCTOS/148a36c6-b91c-4ece-a3e7-1d3e2a6aab78-720.webp 720w, PRODUCTOS/148a36c6-b91c-4ece-a3e7-1d3e2a6aab78.webp 1200w" sizes="(max-width: 600px) 92vw, (max-width: 980px) 45vw, 300px" alt="Pulsera Kobe &amp; Gigi: blanca, gris o negra" loading="lazy"> <!-- 📸 FOTO -->
           </div>
           <span class="badge">Signature</span>
         </div>
@@ -783,7 +786,7 @@
       <article class="product-card reveal" data-foto-unica data-ask="Color y cantidad que quiero:">
         <div class="product-media cover">
           <div class="slides">
-            <img class="slide" src="PRODUCTOS/16165441-3816-4ec2-ac5f-35cd7a4c0544.webp" alt="Pulsera LaMelo Ball: minnesota wolves, varios colores" loading="lazy"> <!-- 📸 FOTO -->
+            <img class="slide" src="PRODUCTOS/16165441-3816-4ec2-ac5f-35cd7a4c0544.webp" srcset="PRODUCTOS/16165441-3816-4ec2-ac5f-35cd7a4c0544-720.webp 720w, PRODUCTOS/16165441-3816-4ec2-ac5f-35cd7a4c0544.webp 1200w" sizes="(max-width: 600px) 92vw, (max-width: 980px) 45vw, 300px" alt="Pulsera LaMelo Ball: minnesota wolves, varios colores" loading="lazy"> <!-- 📸 FOTO -->
           </div>
           <span class="badge">Signature</span>
         </div>
@@ -800,7 +803,7 @@
       <article class="product-card reveal" data-foto-unica data-ask="Color y cantidad que quiero:">
         <div class="product-media cover">
           <div class="slides">
-            <img class="slide" src="PRODUCTOS/230f0da4-d28e-4974-afa7-ca56137d7c8e.webp" alt="Pulsera Anthony Edwards: azul, rosa, negra o roja" loading="lazy"> <!-- 📸 FOTO -->
+            <img class="slide" src="PRODUCTOS/230f0da4-d28e-4974-afa7-ca56137d7c8e.webp" srcset="PRODUCTOS/230f0da4-d28e-4974-afa7-ca56137d7c8e-720.webp 720w, PRODUCTOS/230f0da4-d28e-4974-afa7-ca56137d7c8e.webp 1200w" sizes="(max-width: 600px) 92vw, (max-width: 980px) 45vw, 300px" alt="Pulsera Anthony Edwards: azul, rosa, negra o roja" loading="lazy"> <!-- 📸 FOTO -->
           </div>
           <span class="badge">Signature</span>
         </div>
@@ -817,7 +820,7 @@
       <article class="product-card reveal" data-foto-unica data-ask="Color y cantidad que quiero:">
         <div class="product-media cover">
           <div class="slides">
-            <img class="slide" src="PRODUCTOS/a3329686-d2e4-49d4-a8f8-e925ca96aab9.webp" alt="Pulsera Elite: varios colores" loading="lazy"> <!-- 📸 FOTO -->
+            <img class="slide" src="PRODUCTOS/a3329686-d2e4-49d4-a8f8-e925ca96aab9.webp" srcset="PRODUCTOS/a3329686-d2e4-49d4-a8f8-e925ca96aab9-720.webp 720w, PRODUCTOS/a3329686-d2e4-49d4-a8f8-e925ca96aab9.webp 1200w" sizes="(max-width: 600px) 92vw, (max-width: 980px) 45vw, 300px" alt="Pulsera Elite: varios colores" loading="lazy"> <!-- 📸 FOTO -->
           </div>
           <span class="badge">Performance</span>
         </div>
@@ -834,7 +837,7 @@
       <article class="product-card reveal" data-foto-unica data-ask="Color y cantidad que quiero:">
         <div class="product-media cover">
           <div class="slides">
-            <img class="slide" src="PRODUCTOS/a1c172da-f70c-4be7-b3ba-fc84fd5f04b4.webp" alt="Pulsera Elite Flores: gris con flores naranjas" loading="lazy"> <!-- 📸 FOTO -->
+            <img class="slide" src="PRODUCTOS/a1c172da-f70c-4be7-b3ba-fc84fd5f04b4.webp" srcset="PRODUCTOS/a1c172da-f70c-4be7-b3ba-fc84fd5f04b4-720.webp 720w, PRODUCTOS/a1c172da-f70c-4be7-b3ba-fc84fd5f04b4.webp 1200w" sizes="(max-width: 600px) 92vw, (max-width: 980px) 45vw, 300px" alt="Pulsera Elite Flores: gris con flores naranjas" loading="lazy"> <!-- 📸 FOTO -->
           </div>
           <span class="badge">Performance</span>
         </div>
@@ -851,7 +854,7 @@
       <article class="product-card reveal" data-foto-unica data-ask="Color y cantidad que quiero:">
         <div class="product-media cover">
           <div class="slides">
-            <img class="slide" src="PRODUCTOS/5fbdf626-06d4-4f8c-8b41-4033307afcad.webp" alt="Pulsera Zoom X: rosa, verde, negra, naranja o azul" loading="lazy"> <!-- 📸 FOTO -->
+            <img class="slide" src="PRODUCTOS/5fbdf626-06d4-4f8c-8b41-4033307afcad.webp" srcset="PRODUCTOS/5fbdf626-06d4-4f8c-8b41-4033307afcad-720.webp 720w, PRODUCTOS/5fbdf626-06d4-4f8c-8b41-4033307afcad.webp 1200w" sizes="(max-width: 600px) 92vw, (max-width: 980px) 45vw, 300px" alt="Pulsera Zoom X: rosa, verde, negra, naranja o azul" loading="lazy"> <!-- 📸 FOTO -->
           </div>
           <span class="badge">Performance</span>
         </div>
@@ -868,7 +871,7 @@
       <article class="product-card reveal" data-foto-unica data-ask="Color y cantidad que quiero:">
         <div class="product-media cover">
           <div class="slides">
-            <img class="slide" src="PRODUCTOS/d163d44c-b853-431a-8514-6481bf76a9b0.webp" alt="Pulsera FIBA 3x3: azul o amarilla" loading="lazy"> <!-- 📸 FOTO -->
+            <img class="slide" src="PRODUCTOS/d163d44c-b853-431a-8514-6481bf76a9b0.webp" srcset="PRODUCTOS/d163d44c-b853-431a-8514-6481bf76a9b0-720.webp 720w, PRODUCTOS/d163d44c-b853-431a-8514-6481bf76a9b0.webp 1200w" sizes="(max-width: 600px) 92vw, (max-width: 980px) 45vw, 300px" alt="Pulsera FIBA 3x3: azul o amarilla" loading="lazy"> <!-- 📸 FOTO -->
           </div>
           <span class="badge">Performance</span>
         </div>
@@ -949,7 +952,7 @@
         <div class="product-media">
           <!-- 📸 FOTOS (3) -->
           <div class="slides">
-            <img class="slide" src="PRODUCTOS/mochilas/negra/1.webp" alt="Mochila Nike Elite Negra, foto 1" loading="lazy">
+            <img class="slide" src="PRODUCTOS/mochilas/negra/1.webp" srcset="PRODUCTOS/mochilas/negra/1-720.webp 720w, PRODUCTOS/mochilas/negra/1.webp 1200w" sizes="(max-width: 600px) 92vw, (max-width: 980px) 45vw, 300px" alt="Mochila Nike Elite Negra, foto 1" loading="lazy">
             <img class="slide" src="PRODUCTOS/mochilas/negra/2.webp" alt="Mochila Nike Elite Negra, foto 2" loading="lazy">
             <img class="slide" src="PRODUCTOS/mochilas/negra/3.webp" alt="Mochila Nike Elite Negra, foto 3" loading="lazy">
           </div>
@@ -968,7 +971,7 @@
         <div class="product-media">
           <!-- 📸 FOTOS (2) -->
           <div class="slides">
-            <img class="slide" src="PRODUCTOS/mochilas/azul/1.webp" alt="Mochila Nike Elite Azul, foto 1" loading="lazy">
+            <img class="slide" src="PRODUCTOS/mochilas/azul/1.webp" srcset="PRODUCTOS/mochilas/azul/1-720.webp 720w, PRODUCTOS/mochilas/azul/1.webp 1200w" sizes="(max-width: 600px) 92vw, (max-width: 980px) 45vw, 300px" alt="Mochila Nike Elite Azul, foto 1" loading="lazy">
             <img class="slide" src="PRODUCTOS/mochilas/azul/2.webp" alt="Mochila Nike Elite Azul, foto 2" loading="lazy">
           </div>
         </div>
@@ -986,7 +989,7 @@
         <div class="product-media">
           <!-- 📸 FOTOS (2) -->
           <div class="slides">
-            <img class="slide" src="PRODUCTOS/mochilas/gris/1.webp" alt="Mochila Nike Elite Gris, foto 1" loading="lazy">
+            <img class="slide" src="PRODUCTOS/mochilas/gris/1.webp" srcset="PRODUCTOS/mochilas/gris/1-720.webp 720w, PRODUCTOS/mochilas/gris/1.webp 1200w" sizes="(max-width: 600px) 92vw, (max-width: 980px) 45vw, 300px" alt="Mochila Nike Elite Gris, foto 1" loading="lazy">
             <img class="slide" src="PRODUCTOS/mochilas/gris/2.webp" alt="Mochila Nike Elite Gris, foto 2" loading="lazy">
           </div>
         </div>
@@ -1004,7 +1007,7 @@
         <div class="product-media">
           <!-- 📸 FOTOS (1) -->
           <div class="slides">
-            <img class="slide" src="PRODUCTOS/mochilas/roja/1.webp" alt="Mochila Nike Elite Roja, foto 1" loading="lazy">
+            <img class="slide" src="PRODUCTOS/mochilas/roja/1.webp" srcset="PRODUCTOS/mochilas/roja/1-720.webp 720w, PRODUCTOS/mochilas/roja/1.webp 1200w" sizes="(max-width: 600px) 92vw, (max-width: 980px) 45vw, 300px" alt="Mochila Nike Elite Roja, foto 1" loading="lazy">
           </div>
         </div>
         <div class="product-info">
@@ -1021,7 +1024,7 @@
         <div class="product-media">
           <!-- 📸 FOTOS (4) -->
           <div class="slides">
-            <img class="slide" src="PRODUCTOS/mochilas/naranja/1.webp" alt="Mochila Nike Elite Naranja, foto 1" loading="lazy">
+            <img class="slide" src="PRODUCTOS/mochilas/naranja/1.webp" srcset="PRODUCTOS/mochilas/naranja/1-720.webp 720w, PRODUCTOS/mochilas/naranja/1.webp 1200w" sizes="(max-width: 600px) 92vw, (max-width: 980px) 45vw, 300px" alt="Mochila Nike Elite Naranja, foto 1" loading="lazy">
             <img class="slide" src="PRODUCTOS/mochilas/naranja/2.webp" alt="Mochila Nike Elite Naranja, foto 2" loading="lazy">
             <img class="slide" src="PRODUCTOS/mochilas/naranja/3.webp" alt="Mochila Nike Elite Naranja, foto 3" loading="lazy">
             <img class="slide" src="PRODUCTOS/mochilas/naranja/4.webp" alt="Mochila Nike Elite Naranja, foto 4" loading="lazy">
@@ -1041,7 +1044,7 @@
         <div class="product-media">
           <!-- 📸 FOTOS (4) -->
           <div class="slides">
-            <img class="slide" src="PRODUCTOS/mochilas/negra-rosa/1.webp" alt="Mochila Nike Elite Negra / Rosa, foto 1" loading="lazy">
+            <img class="slide" src="PRODUCTOS/mochilas/negra-rosa/1.webp" srcset="PRODUCTOS/mochilas/negra-rosa/1-720.webp 720w, PRODUCTOS/mochilas/negra-rosa/1.webp 1200w" sizes="(max-width: 600px) 92vw, (max-width: 980px) 45vw, 300px" alt="Mochila Nike Elite Negra / Rosa, foto 1" loading="lazy">
             <img class="slide" src="PRODUCTOS/mochilas/negra-rosa/2.webp" alt="Mochila Nike Elite Negra / Rosa, foto 2" loading="lazy">
             <img class="slide" src="PRODUCTOS/mochilas/negra-rosa/3.webp" alt="Mochila Nike Elite Negra / Rosa, foto 3" loading="lazy">
             <img class="slide" src="PRODUCTOS/mochilas/negra-rosa/4.webp" alt="Mochila Nike Elite Negra / Rosa, foto 4" loading="lazy">
@@ -1061,7 +1064,7 @@
         <div class="product-media">
           <!-- 📸 FOTOS (2) -->
           <div class="slides">
-            <img class="slide" src="PRODUCTOS/mochilas/blanca/1.webp" alt="Mochila Nike Elite Blanca, foto 1" loading="lazy">
+            <img class="slide" src="PRODUCTOS/mochilas/blanca/1.webp" srcset="PRODUCTOS/mochilas/blanca/1-720.webp 720w, PRODUCTOS/mochilas/blanca/1.webp 1200w" sizes="(max-width: 600px) 92vw, (max-width: 980px) 45vw, 300px" alt="Mochila Nike Elite Blanca, foto 1" loading="lazy">
             <img class="slide" src="PRODUCTOS/mochilas/blanca/2.webp" alt="Mochila Nike Elite Blanca, foto 2" loading="lazy">
           </div>
           <span class="badge">Nuevo</span>
@@ -1080,7 +1083,7 @@
         <div class="product-media">
           <!-- 📸 FOTOS (5) -->
           <div class="slides">
-            <img class="slide" src="PRODUCTOS/mochilas/estampada/1.webp" alt="Mochila Nike Varsity Elite Estampada, foto 1" loading="lazy">
+            <img class="slide" src="PRODUCTOS/mochilas/estampada/1.webp" srcset="PRODUCTOS/mochilas/estampada/1-720.webp 720w, PRODUCTOS/mochilas/estampada/1.webp 1200w" sizes="(max-width: 600px) 92vw, (max-width: 980px) 45vw, 300px" alt="Mochila Nike Varsity Elite Estampada, foto 1" loading="lazy">
             <img class="slide" src="PRODUCTOS/mochilas/estampada/2.webp" alt="Mochila Nike Varsity Elite Estampada, foto 2" loading="lazy">
             <img class="slide" src="PRODUCTOS/mochilas/estampada/3.webp" alt="Mochila Nike Varsity Elite Estampada, foto 3" loading="lazy">
             <img class="slide" src="PRODUCTOS/mochilas/estampada/4.webp" alt="Mochila Nike Varsity Elite Estampada, foto 4" loading="lazy">
@@ -1102,7 +1105,7 @@
         <div class="product-media">
           <!-- 📸 FOTOS (4) -->
           <div class="slides">
-            <img class="slide" src="PRODUCTOS/mochilas/lego/1.webp" alt="Mochila Nike Varsity Elite LEGO, foto 1" loading="lazy">
+            <img class="slide" src="PRODUCTOS/mochilas/lego/1.webp" srcset="PRODUCTOS/mochilas/lego/1-720.webp 720w, PRODUCTOS/mochilas/lego/1.webp 1200w" sizes="(max-width: 600px) 92vw, (max-width: 980px) 45vw, 300px" alt="Mochila Nike Varsity Elite LEGO, foto 1" loading="lazy">
             <img class="slide" src="PRODUCTOS/mochilas/lego/2.webp" alt="Mochila Nike Varsity Elite LEGO, foto 2" loading="lazy">
             <img class="slide" src="PRODUCTOS/mochilas/lego/3.webp" alt="Mochila Nike Varsity Elite LEGO, foto 3" loading="lazy">
             <img class="slide" src="PRODUCTOS/mochilas/lego/4.webp" alt="Mochila Nike Varsity Elite LEGO, foto 4" loading="lazy">
@@ -1342,9 +1345,9 @@
   </div>
 </div>
 
-<script src="assets/js/olas.js?v=5"></script>
-<script src="assets/js/canasta.js?v=5"></script>
-<script src="assets/js/escenas.js?v=5"></script>
-<script src="assets/js/galeria.js?v=5"></script>
+<script src="assets/js/olas.js?v=6"></script>
+<script src="assets/js/canasta.js?v=6"></script>
+<script src="assets/js/escenas.js?v=6"></script>
+<script src="assets/js/galeria.js?v=6"></script>
 </body>
 </html>

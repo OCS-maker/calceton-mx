@@ -171,10 +171,12 @@
     addEventListener('pagehide', () => guardado('calceton-ola', t.toFixed(2)));
     return true;
   };
-  if (!iniciarOlas()) cv.classList.add('olas-fijas');   // sin WebGL queda un degradado quieto
+  const interna = guardado('calceton-transicion') === '1';
+  const arrancar = () => { if (!iniciarOlas()) cv.classList.add('olas-fijas'); };   // sin WebGL queda un degradado quieto
+  // En una visita nueva primero se pinta la pantalla y luego se preparan las olas; al cambiar de página siguen sin corte
+  if (interna || document.hidden) arrancar(); else requestAnimationFrame(() => setTimeout(arrancar, 0));
 
   /* ---------- Entrada: el balón bota sobre las olas y luego aparece la página ---------- */
-  const interna = guardado('calceton-transicion') === '1';
   guardado('calceton-transicion', '0');
   let listo = false;
   const entrar = () => {
@@ -184,10 +186,10 @@
     destinoEmpuje = 0;
     document.dispatchEvent(new Event('calceton:listo'));
   };
-  const minimo = reduce ? 0 : interna ? 550 : 1000;
+  const minimo = reduce ? 0 : interna ? 200 : 350;
   const letras = document.fonts ? document.fonts.ready : Promise.resolve();
   Promise.all([letras, new Promise((r) => setTimeout(r, minimo))]).then(entrar);
-  setTimeout(entrar, 1900);
+  setTimeout(entrar, 900);
 
   /* ---------- Salida: al ir a la otra página el contenido se hunde y quedan las olas ---------- */
   document.addEventListener('click', (e) => {
