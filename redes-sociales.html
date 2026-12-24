@@ -3,22 +3,45 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CALCETÓN — Redes Sociales</title>
+<title>CALCETÓN — Redes sociales</title>
 <meta name="description" content="Síguenos en Instagram y TikTok: contenido de basketball urbano, lanzamientos, torneos y comunidad Calcetón.">
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="website">
+<meta property="og:title" content="CALCETÓN — Redes sociales y videos">
+<meta property="og:image" content="https://ocs-maker.github.io/calceton-mx/assets/img/compartir.jpg">
+<meta property="og:url" content="https://ocs-maker.github.io/calceton-mx/redes-sociales.html">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/img/logo-calceton.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=3">
-<link rel="stylesheet" href="assets/css/social.css?v=3">
+<link rel="stylesheet" href="assets/css/style.css?v=5">
+<link rel="stylesheet" href="assets/css/social.css?v=5">
+<link rel="stylesheet" href="assets/css/olas.css?v=5">
+<link rel="prefetch" href="index.html">
 <script>
 (function () {
-  var saved = localStorage.getItem('calceton-theme');
-  document.documentElement.setAttribute('data-theme', saved === 'light' ? 'light' : 'dark');
+  var t = 'dark';
+  try { if (localStorage.getItem('calceton-theme') === 'light') t = 'light'; } catch (e) {}
+  document.documentElement.setAttribute('data-theme', t);
+  document.documentElement.classList.add('js');
 })();
 </script>
 </head>
 <body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-ball" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="currentColor"/><g fill="none" stroke="var(--ball-line, #000)" stroke-width="3.5"><circle cx="50" cy="50" r="46"/><path d="M4 50h92M50 4v92"/><path d="M18 16c14 12 14 56 0 68M82 16c-14 12-14 56 0 68"/></g></symbol>
+</svg>
+
+<!-- ============ PRELOADER (balón rebotando) ============ -->
+<div class="preloader" id="preloader" aria-hidden="true">
+  <div class="preloader-stage">
+    <svg class="preloader-ball"><use href="#i-ball"/></svg>
+    <span class="preloader-shadow"></span>
+  </div>
+  <span class="preloader-text">CALCET<span class="accent">Ó</span>N</span>
+</div>
 
 <a class="skip-link" href="#main">Saltar al contenido</a>
 
@@ -26,15 +49,15 @@
 <header class="site-header" id="siteHeader">
   <div class="container header-inner">
     <a href="index.html#top" class="brand">
-      <img src="assets/img/logo-calceton.png" alt="Calcetón" class="brand-logo">
+      <img src="assets/img/logo-calceton.webp" width="400" height="400" alt="Calcetón" class="brand-logo">
       <span class="brand-name">CALCET<span class="accent-dot">Ó</span>N</span>
     </a>
 
     <nav class="main-nav" id="mainNav" aria-label="Navegación principal">
       <a href="index.html#galeria">Galería</a>
-      <a href="index.html#torneos">Torneos &amp; Colaboraciones</a>
+      <a href="index.html#torneos">Torneos y colaboraciones</a>
       <a href="#videos">Videos</a>
-      <a href="redes-sociales.html" class="nav-highlight" aria-current="page">Redes Sociales</a>
+      <a href="redes-sociales.html" class="nav-highlight" aria-current="page">Redes sociales</a>
     </nav>
 
     <div class="header-actions">
@@ -53,9 +76,9 @@
     <nav aria-label="Navegación móvil">
       <a href="index.html#top">Inicio</a>
       <a href="index.html#galeria">Galería</a>
-      <a href="index.html#torneos">Torneos &amp; Colaboraciones</a>
+      <a href="index.html#torneos">Torneos y colaboraciones</a>
       <a href="#videos">Videos</a>
-      <a href="redes-sociales.html" aria-current="page">Redes Sociales</a>
+      <a href="redes-sociales.html" aria-current="page">Redes sociales</a>
     </nav>
   </div>
 </header>
@@ -97,8 +120,8 @@
     </div>
 
     <div class="hero-stats reveal" data-reveal>
-      <div><strong data-count-to="500" data-count-prefix="+">0</strong><span>Torneos Apoyados</span></div>
-      <div><strong data-count-to="10" data-count-suffix="K" data-count-prefix="+">0</strong><span>Atletas Activos</span></div>
+      <div><strong data-count-to="500" data-count-prefix="+">0</strong><span>Torneos apoyados</span></div>
+      <div><strong data-count-to="10" data-count-suffix="K" data-count-prefix="+">0</strong><span>Atletas activos</span></div>
       <div><strong data-count-to="24">0</strong><span>Ciudades</span></div>
     </div>
   </div>
@@ -158,7 +181,7 @@
 <section class="platforms" id="plataformas">
   <div class="container">
     <div class="section-head reveal" data-reveal>
-      <h2>Elige Tu Cancha Favorita</h2>
+      <h2>Elige tu cancha favorita</h2>
     </div>
 
     <div class="platforms-grid">
@@ -175,7 +198,7 @@
           <div class="platform-tags">
             <span class="tag-chip">Lanzamientos</span>
             <span class="tag-chip">Sorteos</span>
-            <span class="tag-chip">Detrás de Cámaras</span>
+            <span class="tag-chip">Detrás de cámaras</span>
           </div>
           <div class="platform-actions">
             <a href="https://www.instagram.com/calceton_mx/" target="_blank" rel="noopener" class="btn btn-primary">Seguir en Instagram</a>
@@ -217,7 +240,7 @@
 <section class="feed" id="contenido">
   <div class="container">
     <div class="section-head reveal" data-reveal>
-      <h2>Lo Que Vas a Encontrar</h2>
+      <h2>Lo que vas a encontrar</h2>
     </div>
 
     <div class="filters reveal" data-reveal role="tablist" aria-label="Filtrar contenido por red">
@@ -233,7 +256,7 @@
           <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.4"/><path d="M10 8.5l6 3.5-6 3.5v-7z" fill="currentColor"/></svg>
         </span>
         <div class="feed-icon"><svg viewBox="0 0 100 100" fill="none"><circle cx="50" cy="50" r="32" stroke="currentColor" stroke-width="2.5"/><path d="M18 50 H82 M50 18 V82" stroke="currentColor" stroke-width="2.5"/><path d="M26 26 Q50 50 26 74 M74 26 Q50 50 74 74" stroke="currentColor" stroke-width="2.5"/></svg></div>
-        <span class="feed-label">Highlights de Cancha</span>
+        <span class="feed-label">Highlights de cancha</span>
       </a>
 
       <a class="feed-tile reveal" data-reveal data-social="instagram" href="https://www.instagram.com/calceton_mx/" target="_blank" rel="noopener">
@@ -241,7 +264,7 @@
           <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg>
         </span>
         <div class="feed-icon"><svg viewBox="0 0 100 100" fill="none"><path d="M15 65 Q15 50 35 48 L60 46 Q78 44 88 34 Q94 30 92 40 Q90 55 78 62 Q65 70 45 70 L20 70 Q14 70 15 65 Z" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M20 70 L86 64" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></div>
-        <span class="feed-label">Nuevos Lanzamientos</span>
+        <span class="feed-label">Nuevos lanzamientos</span>
       </a>
 
       <a class="feed-tile reveal" data-reveal data-social="instagram" href="https://www.instagram.com/calceton_mx/" target="_blank" rel="noopener">
@@ -249,7 +272,7 @@
           <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg>
         </span>
         <div class="feed-icon"><svg viewBox="0 0 100 100" fill="none"><path d="M30 20 L20 30 L28 38 L34 32 L34 82 Q34 86 38 86 L62 86 Q66 86 66 82 L66 32 L72 38 L80 30 L70 20 Q64 26 50 26 Q36 26 30 20 Z" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/></svg></div>
-        <span class="feed-label">Detrás de Cámaras</span>
+        <span class="feed-label">Detrás de cámaras</span>
       </a>
 
       <a class="feed-tile reveal" data-reveal data-social="tiktok" href="https://www.tiktok.com/@calce_ton23" target="_blank" rel="noopener">
@@ -257,7 +280,7 @@
           <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.4"/><path d="M10 8.5l6 3.5-6 3.5v-7z" fill="currentColor"/></svg>
         </span>
         <div class="feed-icon"><svg viewBox="0 0 100 100" fill="none"><rect x="30" y="20" width="40" height="22" rx="10" stroke="currentColor" stroke-width="2.5"/><rect x="30" y="58" width="40" height="22" rx="10" stroke="currentColor" stroke-width="2.5"/></svg></div>
-        <span class="feed-label">Retos &amp; Trends</span>
+        <span class="feed-label">Retos y trends</span>
       </a>
 
       <a class="feed-tile reveal" data-reveal data-social="tiktok" href="https://www.tiktok.com/@calce_ton23" target="_blank" rel="noopener">
@@ -265,7 +288,7 @@
           <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.4"/><path d="M10 8.5l6 3.5-6 3.5v-7z" fill="currentColor"/></svg>
         </span>
         <div class="feed-icon"><svg viewBox="0 0 100 100" fill="none"><path d="M25 25 L75 25 L77 55 L60 55 L58 80 L50 80 L48 58 L42 58 L40 80 L32 80 L30 55 L23 55 Z" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/></svg></div>
-        <span class="feed-label">Tutoriales Rápidos</span>
+        <span class="feed-label">Tutoriales rápidos</span>
       </a>
 
       <a class="feed-tile reveal" data-reveal data-social="instagram" href="https://www.instagram.com/calceton_mx/" target="_blank" rel="noopener">
@@ -273,7 +296,7 @@
           <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg>
         </span>
         <div class="feed-icon"><svg viewBox="0 0 100 100" fill="none"><path d="M35 30 Q35 15 50 15 Q65 15 65 30 L65 34 L70 34 Q76 34 76 42 L76 78 Q76 86 68 86 L32 86 Q24 86 24 78 L24 42 Q24 34 30 34 L35 34 Z" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/></svg></div>
-        <span class="feed-label">Comunidad &amp; Torneos</span>
+        <span class="feed-label">Comunidad y torneos</span>
       </a>
 
     </div>
@@ -303,8 +326,8 @@
   <div class="container">
     <div class="cta-card reveal" data-reveal>
       <div class="cta-copy">
-        <p class="eyebrow eyebrow-alt"><span class="dot dot-alt"></span> ETIQUÉTANOS</p>
-        <h2>¿Jugaste con Calcetón?<br>Muéstranos Tu Jugada</h2>
+        <p class="eyebrow eyebrow-alt">Etiquétanos</p>
+        <h2>¿Jugaste con Calcetón?<br>Muéstranos tu jugada</h2>
         <p class="cta-text">Etiqueta a <strong>@calceton_mx</strong> en Instagram o a <strong>@calce_ton23</strong> en TikTok y tu contenido podría destacarse en nuestras plataformas.</p>
       </div>
       <div class="cta-actions">
@@ -337,7 +360,7 @@
       <div class="ocs-spot" aria-hidden="true"></div>
 
       <div class="ocs-brand">
-        <p class="eyebrow"><span class="dot"></span> DISEÑO WEB</p>
+        <p class="eyebrow">Diseño web</p>
         <img src="assets/img/logo-ocs.png" alt="OCS" class="ocs-logo">
         <p class="ocs-text">Esta página fue diseñada por OCS. ¿Quieres una para tu marca? Escríbenos.</p>
       </div>
@@ -364,7 +387,7 @@
     <div class="footer-grid footer-grid-social">
       <div class="footer-brand">
         <a href="index.html#top" class="brand">
-          <img src="assets/img/logo-calceton.png" alt="Calcetón" class="brand-logo">
+          <img src="assets/img/logo-calceton.webp" width="400" height="400" alt="Calcetón" class="brand-logo">
           <span class="brand-name">CALCET<span class="accent-dot">Ó</span>N</span>
         </a>
         <p>Artículos de basketball para quienes viven la duela. Síguenos para ver lo nuevo antes que nadie.</p>
@@ -380,7 +403,7 @@
         <a href="index.html#top">Inicio</a>
         <a href="index.html#galeria">Galería</a>
         <a href="index.html#torneos">Torneos</a>
-        <a href="#videos">Videos de Basketball</a>
+        <a href="#videos">Videos de basketball</a>
       </div>
       <div class="footer-col">
         <h4>Síguenos</h4>
@@ -420,7 +443,8 @@
 
 <div class="toast" id="toast"></div>
 
-<script src="assets/js/canasta.js?v=3"></script>
-<script src="assets/js/social.js?v=3"></script>
+<script src="assets/js/olas.js?v=5"></script>
+<script src="assets/js/canasta.js?v=5"></script>
+<script src="assets/js/social.js?v=5"></script>
 </body>
 </html>

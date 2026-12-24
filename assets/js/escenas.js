@@ -770,7 +770,7 @@
      ========================================================================== */
   const ESCENAS = {
     canasta: { boton: 'Tirar', uno: 'canasta', varios: 'canastas', texto: 'Canasta con el logo de Calcetón: un balón bota, tira y encesta',
-      armar: (c, o) => ({ accion: window.montarCanasta(c, { logo: 'assets/img/logo-calceton.png', alAnotar: () => o.alSumar(1) }).tirar }) },
+      armar: (c, o) => ({ accion: window.montarCanasta(c, { logo: 'assets/img/logo-calceton.webp', alAnotar: () => o.alSumar(1) }).tirar }) },
     balon: { boton: 'Girar', uno: 'vuelta', varios: 'vueltas', texto: 'Balón de basketball gigante con el logo de Calcetón girando', armar: balon },
     pizarra: { boton: 'Otra jugada', uno: 'jugada', varios: 'jugadas', texto: 'Media cancha donde cinco jugadores ejecutan una jugada y encestan', armar: pizarra },
     marcador: { boton: 'Tirar', uno: 'punto', varios: 'puntos', texto: 'Marcador de luces con reloj de tiro y el logo de Calcetón', armar: marcador },

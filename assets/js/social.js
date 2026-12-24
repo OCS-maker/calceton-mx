@@ -195,18 +195,6 @@
     fab.classList.add('visible');
   }
 
-  /* ---------- Hero cursor-follow glow ---------- */
-  const heroGlow = document.querySelector('.social-hero .hero-glow');
-  if (heroGlow && heroSectionForFab && window.matchMedia('(hover: hover)').matches) {
-    heroSectionForFab.addEventListener('mousemove', (e) => {
-      const rect = heroSectionForFab.getBoundingClientRect();
-      const x = ((e.clientX - rect.left) / rect.width) * 100;
-      const y = ((e.clientY - rect.top) / rect.height) * 100;
-      heroGlow.style.left = `${x}%`;
-      heroGlow.style.top = `${y}%`;
-    });
-  }
-
   /* ---------- Creación de videos: canasta vista desde la cámara ---------- */
   const escena = document.getElementById('escena');
   if (escena && window.montarCanasta) {
@@ -214,7 +202,7 @@
     const speed = document.getElementById('vfSpeed');
     const time = document.getElementById('vfTime');
     window.montarCanasta(escena, {
-      logo: 'assets/img/logo-calceton.png',
+      logo: 'assets/img/logo-calceton.webp',
       camaraLenta: true,
       zoom: 0.84,
       alCambiarRitmo: (lento) => {

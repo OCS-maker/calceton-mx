@@ -22,17 +22,10 @@
 
   const openWhatsApp = (message) => window.open(waLink(message), '_blank', 'noopener');
 
-  /* ---------- Preloader ---------- */
-  let loadedOnce = false;
-  const finishLoading = () => {
-    if (loadedOnce) return;
-    loadedOnce = true;
-    document.body.classList.add('loaded');
-    startCounters();
-  };
-  // Entra en cuanto cargan las letras; no espera a las fotos
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => setTimeout(finishLoading, 350));
-  setTimeout(finishLoading, 1400);
+  /* ---------- Entrada (la controla assets/js/olas.js) ---------- */
+  document.addEventListener('calceton:listo', startCounters, { once: true });
+  // Respaldo por si olas.js no carga: la página nunca se queda en la pantalla de carga
+  setTimeout(() => document.body.classList.add('loaded'), 3000);
 
   /* ---------- Links genéricos de WhatsApp (data-wa-message) ---------- */
   $$('[data-wa-message]').forEach((a) => { a.href = waLink(a.dataset.waMessage); });
@@ -61,6 +54,7 @@
     const x = p * document.documentElement.clientWidth;
     progress.style.transform = `scaleX(${p})`;
     progressBall.style.transform = `translateX(${x - 9}px) rotate(${x * 6.4}deg)`; // rueda sin patinar (radio 9px)
+    progressBall.style.visibility = x < 9 ? 'hidden' : 'visible'; // en el inicio quedaría cortado en la esquina
   };
   onScroll();
   window.addEventListener('scroll', onScroll, { passive: true });
@@ -214,6 +208,11 @@
     let timer = null;
     const stage = $('.slides', card);
 
+    // Solo se descarga la portada; las demás fotos llegan cuando se van a ver
+    slides.slice(1).forEach((img) => { img.dataset.src = img.getAttribute('src'); img.removeAttribute('src'); });
+    const cargar = (img) => { if (img && img.dataset.src) { img.src = img.dataset.src; delete img.dataset.src; } };
+    ['pointerenter', 'focusin', 'touchstart'].forEach((ev) => card.addEventListener(ev, () => slides.forEach(cargar), { once: true, passive: true }));
+
     if (slides.length < 3 && !('fotoUnica' in card.dataset)) {
       console.warn(`[Calcetón] "${product.name}" tiene ${slides.length} foto(s). Se recomienda mínimo 3.`);
     }
@@ -253,6 +252,7 @@
       const from = index;
       const dir = i < from ? -1 : 1;
       index = (i + slides.length) % slides.length;
+      cargar(slides[index]);
       slides.forEach((s, k) => {
         s.classList.toggle('is-active', k === index);
         s.classList.toggle('is-prev', k === from && from !== index);
@@ -277,6 +277,7 @@
     }
     const play = () => {
       if (slides.length < 2 || reduceMotion || timer) return;
+      slides.forEach(cargar);
       restartBar();
       timer = setInterval(() => go(index + 1), AUTOPLAY_MS);
     };

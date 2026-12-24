@@ -1,0 +1,204 @@
+/* ==========================================================================
+   CALCETÓN — Fondo de olas, transición entre páginas y acabado compartido
+   Se carga al final en index.html y redes-sociales.html para que las dos
+   páginas se vean como una sola. El movimiento está en assets/js/olas.js
+   ========================================================================== */
+:root, [data-theme="dark"] {
+  --text-muted: #bdbdbd;
+  --text-faint: #a9a9a9;
+  --border: rgba(255,255,255,.14);
+  --surface: rgba(10,10,10,.74);
+  --surface-2: rgba(10,10,10,.74);
+  --panel: rgba(10,10,10,.74);
+  --nav-bg: rgba(0,0,0,0);
+  --nav-bg-scrolled: rgba(4,4,4,.78);
+}
+[data-theme="light"] {
+  --text-muted: #4a4a4a;
+  --text-faint: #575757;
+  --border: rgba(0,0,0,.14);
+  --surface: rgba(255,255,255,.78);
+  --surface-2: rgba(255,255,255,.78);
+  --panel: rgba(255,255,255,.78);
+  --nav-bg: rgba(255,255,255,0);
+  --nav-bg-scrolled: rgba(255,255,255,.82);
+}
+
+/* ---------- Olas ---------- */
+.olas { position: fixed; top: 0; left: 0; width: 100%; height: 100vh; height: 100lvh; z-index: -1; pointer-events: none; }
+.olas-fijas { background: linear-gradient(160deg, #1c1c1c, #000 30%, #161616 52%, #000 74%, #1a1a1a); }
+[data-theme="light"] .olas-fijas { background: linear-gradient(160deg, #e2e2e2, #fff 30%, #e8e8e8 52%, #fff 74%, #e4e4e4); }
+
+/* Las secciones dejan ver el fondo: un solo mar de principio a fin */
+.hero, .gallery, .steps, .tournaments, .site-footer,
+.videos, .platforms, .feed, .hashtag-band, .community-cta, .ocs { background: transparent; }
+.steps, .videos, .feed { border: 0; }
+.hero-glow, .platform-glow { display: none; }
+.court-lines { opacity: .7; }
+
+/* ---------- Entrada y cambio de página ---------- */
+.js .site-header, .js main, .js .site-footer, .js .wa-float, .js .fab { transition: opacity .5s var(--ease); }
+.js body:not(.loaded) .site-header, .js body:not(.loaded) main, .js body:not(.loaded) .site-footer, .js body:not(.loaded) .wa-float { opacity: 0; }
+.js body.saliendo .site-header, .js body.saliendo main, .js body.saliendo .site-footer, .js body.saliendo .wa-float, .js body.saliendo .fab { opacity: 0; transition-duration: .3s; }
+
+.preloader { display: none; }
+.js .preloader {
+  position: fixed; inset: 0; z-index: 2000; background: none; pointer-events: none;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px;
+  transition: opacity .4s var(--ease), visibility .4s;
+}
+.js body.loaded:not(.saliendo) .preloader { opacity: 0; visibility: hidden; }
+.js body.saliendo .preloader { opacity: 1; visibility: visible; transition-delay: .12s; }
+.preloader-stage { position: relative; width: 160px; height: 148px; }
+.preloader-ball { position: absolute; left: 48px; top: 0; width: 64px; height: 64px; color: var(--text); --ball-line: var(--bg); animation: bote .44s cubic-bezier(.33,0,.67,.33) infinite alternate; }
+@keyframes bote { from { transform: translateY(0) rotate(-20deg); } to { transform: translateY(70px) rotate(20deg); } }
+/* Cada bote deja un anillo, como en agua */
+.preloader-shadow, .preloader-shadow::after {
+  position: absolute; left: 0; bottom: 0; width: 160px; height: 30px; margin: 0; border-radius: 50%;
+  background: none; border: 1.5px solid var(--text); animation: anillo .88s linear .44s infinite backwards;
+}
+.preloader-shadow { bottom: -2px; }
+.preloader-shadow::after { content: none; }
+@keyframes anillo { from { transform: scale(.25); opacity: .9; } to { transform: scale(1); opacity: 0; } }
+.preloader-text { font-family: var(--font-display); font-size: 28px; letter-spacing: .06em; }
+@media (prefers-reduced-motion: reduce) { .preloader-shadow { opacity: 0; } }
+
+/* ---------- Encabezado: igual en las dos páginas ---------- */
+.site-header { border-bottom-color: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; }
+.site-header.scrolled { border-bottom-color: var(--border); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
+.header-inner { height: 74px; }
+.brand { gap: 12px; }
+.brand-logo { width: 46px; height: 46px; }
+.brand-name { font-size: 26px; letter-spacing: .06em; }
+.brand:hover .brand-logo, .brand:hover .brand-name .accent { transform: none; }
+.main-nav { gap: 28px; }
+.main-nav a { font-size: 15px; font-weight: 500; }
+.main-nav a.nav-highlight { font-weight: 500; }
+.icon-btn { width: 44px; height: 44px; border: 1px solid var(--border); }
+.icon-btn:hover { background: var(--text); color: var(--bg); transform: none; }
+.mobile-menu { background: var(--bg); }
+.hero-content { padding-top: 0; width: 100%; }
+.hero-title { font-weight: 400; }
+@media (min-width: 981px) { .videos .section-head { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 56px; } }
+
+/* ---------- Tipografía ---------- */
+.section-head { max-width: none; margin-bottom: 48px; }
+.section-head h2, .videos .section-head h2 { font-size: clamp(40px, 5.6vw, 80px); line-height: 1.04; max-width: 17ch; text-wrap: balance; }
+.section-head .section-sub, .videos-sub { max-width: 46ch; margin: 0; font-size: 18px; line-height: 1.55; text-wrap: pretty; }
+@media (min-width: 981px) {
+  /* Título a la izquierda, explicación alineada a su base */
+  .section-head:has(.section-sub), .videos .section-head { display: grid; } .section-head:has(.section-sub) { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 48px; }
+  .section-head { align-items: end; }
+}
+@media (max-width: 980px) { .section-head .section-sub, .videos-sub { margin-top: 16px; } }
+.eyebrow, .platform-kicker { font-size: 15px; font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--text-muted); }
+.hero-kicker { font-weight: 500; }
+.hero-stats { border-top: 0; padding-top: 0; }
+.hero-stats strong { font-size: 40px; line-height: 1; font-variant-numeric: tabular-nums; }
+.hero-stats span { font-size: 14px; letter-spacing: 0; text-transform: none; color: var(--text-muted); }
+.footer-col h4 { font-size: 15px; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--text); margin: 0 0 6px; }
+.footer-brand p { color: var(--text-muted); }
+.product-price small { letter-spacing: 0; font-weight: 500; }
+.product-name { font-weight: 600; }
+.value-card h3 { font-weight: 600; }
+.platform-handle { font-size: clamp(30px, 3.4vw, 44px); }
+.platform-desc, .cta-text, .ocs-text { font-size: 16px; }
+.cta-copy h2 { font-size: clamp(32px, 4.4vw, 56px); }
+.feed-label { font-size: 16px; font-weight: 600; }
+.tag-chip { font-size: 13px; font-weight: 500; }
+
+/* ---------- Botones: respuesta clara, sin adornos ---------- */
+.btn, .btn-wa, .shot-btn { font-weight: 600; font-size: 15px; letter-spacing: 0; transition: background-color .2s ease, color .2s ease, border-color .2s ease, transform .16s var(--ease); }
+.btn { padding: 0 28px; min-height: 52px; }
+.btn-wa { min-height: 48px; padding-block: 0; }
+.btn-wa-sm { min-height: 44px; padding: 0 18px; font-size: 14px; }
+.btn-wa-lg { min-height: 60px; padding: 0 34px; font-size: 17px; }
+.btn-copy { min-height: 0; padding: 0; width: 52px; height: 52px; }
+.btn-wa::after, .btn-outline::before { content: none; }
+.btn-outline { border-color: var(--text); }
+.btn-wa svg { transition: none; }
+.btn:active, .btn-wa:active { transform: scale(.97); }
+@media (hover: hover) {
+  .btn:hover, .btn-wa:hover, .btn-primary:hover { transform: none; opacity: 1; }
+  .btn-wa:hover svg { transform: none; }
+  .btn-primary:hover { background: color-mix(in srgb, var(--text) 82%, var(--bg)); }
+  .btn-outline:hover, .btn-ghost:hover { background: var(--text); color: var(--bg); border-color: var(--text); }
+  .btn:active, .btn-wa:active { transform: scale(.97); }
+}
+.product-info .btn-order { border-color: color-mix(in srgb, var(--text) 38%, transparent); }
+.shot-btn { background: var(--panel); }
+.scroll-cue { animation: none; }
+
+/* ---------- Cinta ---------- */
+.ticker { background: none; color: var(--text); border-block: 1px solid var(--border); padding: 18px 0; }
+.ticker svg { --ball-line: var(--bg); animation: none; }
+
+/* ---------- Galería ---------- */
+.filters {
+  top: 84px; margin: 0 0 48px; padding: 8px; gap: 4px; border: 1px solid var(--border); border-radius: 999px;
+  background: var(--nav-bg-scrolled); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); width: fit-content; max-width: 100%;
+}
+.filter-pill { font-weight: 500; border: 0; }
+@media (hover: hover) { .filter-pill:not(.active):hover { background: color-mix(in srgb, var(--text) 10%, transparent); } }
+.product-media { box-shadow: none; }
+.product-desc { -webkit-line-clamp: 6; font-size: 15px; text-wrap: pretty; }
+.group-title { text-transform: none; letter-spacing: 0; }
+.coming-soon, .value-card, .collab-form, .success-cases, .platform-card-inner, .feed-tile, .cta-card, .ocs-card { background: var(--panel); border: 1px solid var(--border); }
+.coming-soon > svg { animation: none; }
+
+/* ---------- Cómo ordenar ---------- */
+.play { --ball-line: #000; }
+[data-theme="light"] .play { --ball-line: #fff; }
+.step h3 { text-transform: none; letter-spacing: 0; }
+
+/* ---------- Torneos: cuatro apoyos en columnas, sin cajas ---------- */
+.value-props { gap: 0; margin-bottom: 72px; border-block: 1px solid var(--border); }
+.value-card { padding: 32px 28px; background: none; border: 0; border-radius: 0; }
+.value-card + .value-card { border-left: 1px solid var(--border); }
+.value-card:first-child { padding-left: 0; }
+.value-card svg { width: 28px; height: 28px; margin-bottom: 20px; transition: none; }
+.value-card p { font-size: 15px; }
+.value-card:hover, .value-card:hover p { background: none; color: inherit; transform: none; opacity: 1; }
+.value-card:hover p { color: var(--text-muted); }
+.collab-form h3, .success-cases h3 { text-transform: none; }
+.field input, .field select, .pill, .alliance-pill { background: color-mix(in srgb, var(--bg) 60%, transparent); }
+.field input[type="date"] + label, .field input:focus + label, .field input:not(:placeholder-shown) + label,
+.field select:focus + label, .field select.filled + label { font-size: 12px; font-weight: 500; letter-spacing: 0; text-transform: none; }
+.field select option { background: var(--bg); color: var(--text); }
+.case-list li:hover { padding-left: 0; }
+
+/* ---------- Redes ---------- */
+.viewfinder { background: color-mix(in srgb, var(--bg) 70%, transparent); border: 1px solid var(--border); border-bottom: 0; }
+.timeline { border: 1px solid var(--border); border-top: 0; }
+.feed-tile:hover { transform: none; }
+.feed-tile:hover .feed-icon, .platform-card-inner:hover .platform-icon-lg { transform: none; }
+.ocs-logo, .footer-logo { animation: none; }
+.ocs-link:hover, .ocs-link:focus-visible { transform: none; }
+.ocs-link:hover .ocs-ico { transform: none; }
+
+/* ---------- Pie ---------- */
+.site-footer { border-top: 1px solid var(--border); }
+.footer-col a:hover { transform: none; }
+.footer-bottom { font-size: 14px; }
+
+@media (max-width: 1080px) {
+  .value-card, .value-card:first-child { padding: 28px 24px 28px 0; }
+  .value-card + .value-card { border-left: 0; }
+}
+@media (max-width: 860px) {
+  .hero-stats strong { font-size: 32px; }
+  .filters { border-radius: 16px; }
+}
+@media (max-width: 560px) {
+  .brand-logo { width: 38px; height: 38px; }
+  .brand-name { font-size: 22px; }
+  .btn-wa-sm { padding: 0; width: 44px; }
+  .filters { margin: 0 0 32px; padding: 6px; }
+  .value-card, .value-card:first-child { padding: 24px 0; }
+  .value-card + .value-card { border-top: 1px solid var(--border); }
+  .section-head { margin-bottom: 32px; }
+}
+
+/* Contador de la portada: panel propio porque los filos de luz pasan justo detrás */
+.shot-score { min-height: 44px; padding: 2px 18px; align-items: center; border-radius: 999px; background: var(--panel); }
+.shot-score strong { font-size: 28px; }
