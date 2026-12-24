@@ -5,7 +5,7 @@
      📱 NÚMERO DE WHATSAPP
      Escribe el número con código de país, SIN "+", espacios ni guiones.
      Ejemplo México: 52 + 10 dígitos  →  '5215512345678' o '525512345678'
-     Todos los botones "Ordenar por WhatsApp" usan este número.
+     Todos los botones de WhatsApp de esta página usan este número.
      ========================================================================== */
   const WHATSAPP_NUMBER = '525585696675';
 
@@ -169,16 +169,30 @@
     price: $('.product-price', card).textContent.replace(/\s+/g, ' ').trim(),
     priceHTML: $('.product-price', card).innerHTML,
     ask: card.dataset.ask || 'Mi talla es:',
-    soldOut: $('.stock', card) !== null && (parseInt($('.stock', card).dataset.stock, 10) || 0) === 0,
+    boton: $('.btn-order', card),
     images: $$('.slide', card).map((img) => ({ src: img.getAttribute('src'), alt: img.alt })),
   });
 
   const orderMessage = (p) =>
     `Hola Calcetón 🏀, me interesa ordenar:\n\n*${p.name}*\nPrecio: ${p.price}\n\n${p.ask} `;
 
+  /* ---------- Botón "Comprar": lleva a pagar.html con el producto elegido ---------- */
+  // Nike KD4 "Easter" se convierte en nike-kd4-easter (igual que en tienda/compartido/productos.js)
+  const idDe = (nombre) => nombre.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  $$('.product-card a.btn-order').forEach((a) => {
+    const card = a.closest('.product-card');
+    const id = idDe($('.product-name', card).textContent.trim());
+    card.dataset.id = id;
+    a.href = `pagar.html?p=${id}`;
+    // Respaldo para cuando la página se abre con doble clic y no puede leer otros archivos
+    a.addEventListener('click', () => {
+      try { sessionStorage.setItem('calceton-producto', JSON.stringify({ grupo: card.closest('.gallery-group').dataset.group, html: card.outerHTML })); } catch (e) { /* sin almacenamiento */ }
+    });
+  });
+
   /* ---------- Unidades disponibles (data-stock) ---------- */
   const STOCK_MAX = 10; // valor que representa la barra llena
-  $$('.stock[data-stock]').forEach((el) => {
+  const pintarStock = (el) => {
     const n = Math.max(0, parseInt(el.dataset.stock, 10) || 0);
     const card = el.closest('.product-card');
     const label = n === 0 ? 'Agotado'
@@ -191,9 +205,17 @@
       `<span class="stock-bar"><span style="--fill:${Math.min(n / STOCK_MAX, 1)}"></span></span>`;
     if (n === 0 && card) {
       const btn = $('.btn-order', card);
-      btn.disabled = true;
+      if (btn.tagName === 'A') { btn.removeAttribute('href'); btn.setAttribute('aria-disabled', 'true'); } else btn.disabled = true;
       btn.lastChild.textContent = ' Agotado';
     }
+  };
+  $$('.stock[data-stock]').forEach(pintarStock);
+  // Con la tienda activa, las piezas que quedan de verdad llegan del servidor
+  document.addEventListener('calceton:stock', (e) => {
+    Object.entries(e.detail).forEach(([id, n]) => {
+      const el = $(`.product-card[data-id="${id}"] .stock`);
+      if (el) { el.dataset.stock = n; pintarStock(el); }
+    });
   });
 
   /* ---------- Carrusel de fotos en cada tarjeta ---------- */
@@ -309,7 +331,7 @@
     });
 
     // Botón ordenar
-    $('.btn-order', card).addEventListener('click', () => openWhatsApp(orderMessage(product)));
+    if (product.boton.tagName !== 'A') product.boton.addEventListener('click', () => openWhatsApp(orderMessage(product)));
 
     // Efecto 3D (tilt) siguiendo el cursor
     if (canHover && !reduceMotion) {
@@ -420,7 +442,8 @@
     lastFocus = document.activeElement;
     lbName.textContent = product.name;
     lbPrice.innerHTML = product.priceHTML;
-    $('#lbOrder').disabled = product.soldOut;
+    $('#lbOrder').innerHTML = product.boton.innerHTML;
+    $('#lbOrder').disabled = product.boton.disabled || product.boton.getAttribute('aria-disabled') === 'true';
     lbThumbs.innerHTML = '';
     product.images.forEach((img, i) => {
       const b = document.createElement('button');
@@ -450,7 +473,7 @@
   $('#lbClose').addEventListener('click', closeLightbox);
   $('#lbPrev').addEventListener('click', () => showLb(lbIndex - 1));
   $('#lbNext').addEventListener('click', () => showLb(lbIndex + 1));
-  $('#lbOrder').addEventListener('click', () => openWhatsApp(orderMessage(lbProduct)));
+  $('#lbOrder').addEventListener('click', () => lbProduct.boton.click());   // hace lo mismo que el botón de su tarjeta
   lb.addEventListener('click', (e) => { if (e.target === lb) closeLightbox(); });
   document.addEventListener('keydown', (e) => {
     if (lb.hidden) return;

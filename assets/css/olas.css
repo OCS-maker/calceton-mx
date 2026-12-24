@@ -125,6 +125,7 @@
   .btn-outline:hover, .btn-ghost:hover { background: var(--text); color: var(--bg); border-color: var(--text); }
   .btn:active, .btn-wa:active { transform: scale(.97); }
 }
+@media (hover: none) { .btn-outline:hover { color: var(--text); } } /* en celular el toque deja el botón "encima": el texto no debe perderse */
 .product-info .btn-order { border-color: color-mix(in srgb, var(--text) 38%, transparent); }
 .shot-btn { background: var(--panel); }
 .scroll-cue { animation: none; }

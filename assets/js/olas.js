@@ -1,6 +1,7 @@
 /* ==========================================================================
    CALCETÓN — Fondo de olas negras y transición entre páginas
-   Lo usan index.html y redes-sociales.html. No necesita librerías.
+   Lo usan todas las páginas. No necesita librerías.
+   Con <body data-olas="suaves"> el brillo se queda bajo (páginas de compra y cuenta).
 
    - El fondo es un <canvas> fijo detrás de todo. Las olas siguen moviéndose
      durante la pantalla de carga y al cambiar de página, sin cortes.
@@ -120,7 +121,7 @@
       gl.viewport(0, 0, cv.width, cv.height);
     };
     const pintar = () => {
-      const alto = innerHeight || 1, avance = clamp(scrollY / (alto * 0.8), 0, 1), suave = avance * avance * (3 - 2 * avance);
+      const alto = innerHeight || 1, avance = body.dataset.olas === 'suaves' ? 1 : clamp(scrollY / (alto * 0.8), 0, 1), suave = avance * avance * (3 - 2 * avance);
       const cargando = !body.classList.contains('loaded') || body.classList.contains('saliendo');
       const meta = cargando ? 1 : FUERZA_PORTADA + (FUERZA_CONTENIDO - FUERZA_PORTADA) * suave;
       fuerza += (meta - fuerza) * 0.08;

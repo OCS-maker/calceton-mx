@@ -12,3 +12,6 @@ PRODUCTOS/TENNIS-*/
 PRODUCTOS/_originales/
 PRODUCTOS/MOCHILAS-*/
 PRODUCTOS/PLAYERAS-*/
+
+# Servidor de la tienda (cuentas y cobros): va en un repositorio privado, no en la página pública
+/tienda/

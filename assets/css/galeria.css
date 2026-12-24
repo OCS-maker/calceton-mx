@@ -351,7 +351,7 @@ body.loaded .preloader { opacity: 0; visibility: hidden; }
 .stock.is-low .stock-label::after { content: "· ¡Quedan pocas!"; color: var(--text-muted); font-weight: 600; }
 .stock.is-out .stock-dot { animation: none; background: transparent; border: 1.5px solid var(--text-muted); }
 .stock.is-out .stock-label { color: var(--text-muted); }
-.btn-wa:disabled { opacity: .4; cursor: not-allowed; transform: none; }
+.btn-wa:disabled, .btn-wa[aria-disabled="true"] { opacity: .4; cursor: not-allowed; transform: none; pointer-events: none; }
 
 /* Tarjeta "Próximamente" de secciones sin productos */
 .coming-soon {
