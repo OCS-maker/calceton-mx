@@ -203,10 +203,18 @@
     el.innerHTML =
       `<span class="stock-label"><i class="stock-dot"></i>${label}</span>` +
       `<span class="stock-bar"><span style="--fill:${Math.min(n / STOCK_MAX, 1)}"></span></span>`;
-    if (n === 0 && card) {
-      const btn = $('.btn-order', card);
-      if (btn.tagName === 'A') { btn.removeAttribute('href'); btn.setAttribute('aria-disabled', 'true'); } else btn.disabled = true;
-      btn.lastChild.textContent = ' Agotado';
+    // El botón se apaga al agotarse y vuelve solo si regresan piezas
+    const btn = card && $('.btn-order', card);
+    if (btn && (n === 0) !== ('texto' in btn.dataset)) {
+      if (n === 0) {
+        btn.dataset.texto = btn.lastChild.textContent;
+        btn.lastChild.textContent = ' Agotado';
+        if (btn.tagName === 'A') { btn.removeAttribute('href'); btn.setAttribute('aria-disabled', 'true'); } else btn.disabled = true;
+      } else {
+        btn.lastChild.textContent = btn.dataset.texto;
+        delete btn.dataset.texto;
+        if (btn.tagName === 'A') { btn.href = `pagar.html?p=${card.dataset.id}`; btn.removeAttribute('aria-disabled'); } else btn.disabled = false;
+      }
     }
   };
   $$('.stock[data-stock]').forEach(pintarStock);
@@ -214,7 +222,7 @@
   document.addEventListener('calceton:stock', (e) => {
     Object.entries(e.detail).forEach(([id, n]) => {
       const el = $(`.product-card[data-id="${id}"] .stock`);
-      if (el) { el.dataset.stock = n; pintarStock(el); }
+      if (el && el.dataset.stock !== String(n)) { el.dataset.stock = n; pintarStock(el); }
     });
   });
 
